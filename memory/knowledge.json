@@ -1,0 +1,201 @@
+[
+  {
+    "id": "MF-001",
+    "status": "approved",
+    "evidence_level": "runtime_verified",
+    "context": {
+      "project": "Black",
+      "component": "src/black/linegen.py",
+      "function": "visit_tname"
+    },
+    "symptoms": [
+      "Formatting fails on annotated parameters with fmt skip.",
+      "AssertionError during syntax tree processing."
+    ],
+    "root_cause": "An assertion assumes that the syntax node always contains exactly three children.",
+    "solution": "Guard the operation according to the actual number of children.",
+    "failure_pattern": "Unsafe assumptions about syntax tree structure.",
+    "applicability": [
+      "Syntax tree traversal",
+      "Optional syntax elements",
+      "Formatting directives"
+    ],
+    "validation": {
+      "method": "Local execution before and after correction",
+      "before_exit_code": 123,
+      "after_exit_code": 0
+    },
+    "regression_tests": [
+      {
+        "reference": "tests/data/cases/fmtskip10.py",
+        "origin": "upstream"
+      }
+    ],
+    "lessons": [
+      "Validate node structure before accessing children.",
+      "Investigate syntax variants affected by formatting directives."
+    ],
+    "known_limitations": [
+      "Knowledge transfer to other defects has not been demonstrated."
+    ],
+    "related_cases": [],
+    "tags": ["ast", "assertion", "fmt-skip", "formatting"],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4854,
+      "commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3"
+    },
+    "reuse_history": [],
+    "revision_history": [],
+    "created_at": "2026-12-01"
+  },
+  {
+    "id": "MF-004",
+    "status": "approved",
+    "evidence_level": "source_verified",
+    "context": {
+      "project": "Black",
+      "component": "src/black/comments.py",
+      "function": "_handle_comment_only_fmt_block"
+    },
+    "symptoms": [
+      "Comments preceding protected formatting blocks disappear."
+    ],
+    "root_cause": "Source changes indicate incorrect preservation of prefix content and processing of previously converted comment nodes.",
+    "solution": "Preserve preceding comments, avoid reprocessing converted nodes and process prefix comments separately.",
+    "failure_pattern": "Loss of surrounding information during syntax transformation.",
+    "applicability": [
+      "Comment processing",
+      "Prefix preservation",
+      "Repeated syntax transformations"
+    ],
+    "validation": {
+      "method": "Upstream correction and test inspection",
+      "local_execution": false
+    },
+    "regression_tests": [
+      {
+        "reference": "tests/data/cases/jupytext_markdown_fmt.py",
+        "origin": "upstream"
+      }
+    ],
+    "lessons": [
+      "Preserve information adjacent to transformed elements.",
+      "Avoid processing already converted nodes."
+    ],
+    "known_limitations": [
+      "Individual causal contributions have not been isolated.",
+      "Local reproduction is pending."
+    ],
+    "related_cases": ["MF-005"],
+    "tags": ["comments", "prefix", "transformation", "fmt-off"],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4845,
+      "commit": "efad911ff4f7855ffdc06886579ca8cd2b93733f"
+    },
+    "reuse_history": [],
+    "revision_history": [],
+    "created_at": "2026-12-01"
+  },
+  {
+    "id": "MF-005",
+    "status": "approved",
+    "evidence_level": "source_verified",
+    "context": {
+      "project": "Black",
+      "component": "src/black/comments.py",
+      "function": "convert_one_fmt_off_pair"
+    },
+    "symptoms": [
+      "Protected comments are reformatted.",
+      "Formatting directives do not preserve expected spacing."
+    ],
+    "root_cause": "Source changes indicate incomplete handling of comment-only protected blocks and normalization of directive comments.",
+    "solution": "Handle comment-only blocks separately and preserve formatting directive comments.",
+    "failure_pattern": "Transformation violates explicit preservation constraints.",
+    "applicability": [
+      "Formatting directives",
+      "Comment-only blocks",
+      "Protected content"
+    ],
+    "validation": {
+      "method": "Upstream correction and test inspection",
+      "local_execution": false
+    },
+    "regression_tests": [
+      {
+        "reference": "tests/data/cases/fmtonoff.py",
+        "origin": "upstream"
+      },
+      {
+        "reference": "tests/data/cases/fmtskip7.py",
+        "origin": "upstream"
+      }
+    ],
+    "lessons": [
+      "Respect explicit transformation boundaries.",
+      "Consider inputs without conventional syntax nodes.",
+      "Check adjacent content when modifying protected blocks."
+    ],
+    "known_limitations": [
+      "Local reproduction is pending.",
+      "A causal relationship with MF-004 has not been established."
+    ],
+    "related_cases": ["MF-004"],
+    "tags": ["comments", "fmt-off", "fmt-skip", "preservation"],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4811,
+      "commit": "b895a73fd4997657a80f2f3f2785c5d496739f6e"
+    },
+    "reuse_history": [],
+    "revision_history": [],
+    "created_at": "2026-12-01"
+  },
+  {
+    "id": "MF-006",
+    "status": "approved",
+    "evidence_level": "source_verified",
+    "context": {
+      "project": "Black",
+      "component": "src/black/__init__.py",
+      "function": "main"
+    },
+    "symptoms": [
+      "Excluded stdin content is not returned to stdout."
+    ],
+    "root_cause": "The previous implementation exits when no formatting sources remain without forwarding stdin content.",
+    "solution": "Write unchanged stdin content to stdout before exiting.",
+    "failure_pattern": "Early return violates the input-output contract.",
+    "applicability": [
+      "Command-line applications",
+      "Early termination",
+      "Excluded operations",
+      "Input-output contracts"
+    ],
+    "validation": {
+      "method": "Upstream correction inspection",
+      "local_execution": false
+    },
+    "regression_tests": [],
+    "lessons": [
+      "Skipping an operation must preserve its external contract.",
+      "Verify output behavior on early termination paths."
+    ],
+    "known_limitations": [
+      "Local reproduction is pending.",
+      "No regression test was identified in the inspected commit."
+    ],
+    "related_cases": [],
+    "tags": ["stdin", "stdout", "early-exit", "cli"],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4610,
+      "commit": "27a3085e4711d0438a0b655a05748ecb6529f515"
+    },
+    "reuse_history": [],
+    "revision_history": [],
+    "created_at": "2026-12-01"
+  }
+]
