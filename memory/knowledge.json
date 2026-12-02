@@ -39,13 +39,40 @@
       "Knowledge transfer to other defects has not been demonstrated."
     ],
     "related_cases": [],
-    "tags": ["ast", "assertion", "fmt-skip", "formatting"],
+    "tags": [
+      "ast",
+      "assertion",
+      "fmt-skip",
+      "formatting"
+    ],
     "provenance": {
       "repository": "https://github.com/psf/black",
       "pull_request": 4854,
       "commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3"
     },
-    "reuse_history": [],
+    "reuse_history": [
+      {
+        "case_id": "MF-001-candidate",
+        "timestamp": "2026-12-02T17:39:12.152889+00:00",
+        "validation": {
+          "status": "validated",
+          "results": {
+            "before": "failed",
+            "after": "passed",
+            "regression": "passed"
+          },
+          "evidence_references": [
+            "executions/MF-001-candidate.json",
+            "MF-001-candidate.patch"
+          ],
+          "human_approved": true,
+          "reasons": [
+            "Reviewed execution evidence meets validation criteria."
+          ],
+          "validation_method": "manual_review"
+        }
+      }
+    ],
     "revision_history": [],
     "created_at": "2026-12-01"
   },
@@ -87,8 +114,15 @@
       "Individual causal contributions have not been isolated.",
       "Local reproduction is pending."
     ],
-    "related_cases": ["MF-005"],
-    "tags": ["comments", "prefix", "transformation", "fmt-off"],
+    "related_cases": [
+      "MF-005"
+    ],
+    "tags": [
+      "comments",
+      "prefix",
+      "transformation",
+      "fmt-off"
+    ],
     "provenance": {
       "repository": "https://github.com/psf/black",
       "pull_request": 4845,
@@ -142,8 +176,15 @@
       "Local reproduction is pending.",
       "A causal relationship with MF-004 has not been established."
     ],
-    "related_cases": ["MF-004"],
-    "tags": ["comments", "fmt-off", "fmt-skip", "preservation"],
+    "related_cases": [
+      "MF-004"
+    ],
+    "tags": [
+      "comments",
+      "fmt-off",
+      "fmt-skip",
+      "preservation"
+    ],
     "provenance": {
       "repository": "https://github.com/psf/black",
       "pull_request": 4811,
@@ -188,7 +229,12 @@
       "No regression test was identified in the inspected commit."
     ],
     "related_cases": [],
-    "tags": ["stdin", "stdout", "early-exit", "cli"],
+    "tags": [
+      "stdin",
+      "stdout",
+      "early-exit",
+      "cli"
+    ],
     "provenance": {
       "repository": "https://github.com/psf/black",
       "pull_request": 4610,

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mindforge.registry import register_knowledge
+from mindforge.registry import register_knowledge, record_reuse
 from mindforge.memory import load_knowledge
 from mindforge.validator import validate_evidence
 
@@ -143,6 +143,147 @@ class TestRegistry(unittest.TestCase):
 
         with self.assertRaises(OSError):
             self.register()
+
+        self.assertEqual(
+            self.path.read_bytes(),
+            original_content,
+        )
+
+        self.assertEqual(
+            list(self.path.parent.glob("*.tmp")),
+            [],
+        )
+
+    def test_record_valid_reuse(self):
+        self.register()
+
+        original_records = load_knowledge(self.path)
+
+        result = record_reuse(
+            record_id="MF-TEST",
+            case_id="MF-TEST-REUSE",
+            validation=self.validation,
+            path=self.path,
+        )
+
+        records = load_knowledge(self.path)
+
+        self.assertEqual(result["status"], "reuse_recorded")
+        self.assertEqual(len(records), 2)
+        self.assertEqual(records[0], original_records[0])
+
+        updated_record = records[1]
+
+        self.assertEqual(len(updated_record["reuse_history"]), 1)
+
+        self.assertEqual(
+            updated_record["reuse_history"][0]["case_id"],
+            "MF-TEST-REUSE",
+        )
+
+        self.assertEqual(
+            updated_record["reuse_history"][0]["validation"],
+            self.validation,
+        )
+
+        for field, value in original_records[1].items():
+            if field != "reuse_history":
+                self.assertEqual(updated_record[field], value)
+
+    def test_duplicate_reuse(self):
+        self.register()
+
+        record_reuse(
+            record_id="MF-TEST",
+            case_id="MF-REUSE",
+            validation=self.validation,
+            path=self.path,
+        )
+
+        original_content = self.path.read_bytes()
+
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            record_reuse(
+                record_id="MF-TEST",
+                case_id="MF-REUSE",
+                validation=self.validation,
+                path=self.path,
+            )
+
+        self.assertEqual(
+            self.path.read_bytes(),
+            original_content,
+        )
+
+    def test_reuse_without_human_approval(self):
+        self.register()
+        original_content = self.path.read_bytes()
+
+        self.validation["human_approved"] = False
+
+        with self.assertRaisesRegex(ValueError, "approval"):
+            record_reuse(
+                record_id="MF-TEST",
+                case_id="MF-REUSE",
+                validation=self.validation,
+                path=self.path,
+            )
+
+        self.assertEqual(
+            self.path.read_bytes(),
+            original_content,
+        )
+
+    def test_reuse_unvalidated_evidence(self):
+        self.register()
+        original_content = self.path.read_bytes()
+
+        self.validation["status"] = "pending_validation"
+
+        with self.assertRaisesRegex(ValueError, "validated"):
+            record_reuse(
+                record_id="MF-TEST",
+                case_id="MF-REUSE",
+                validation=self.validation,
+                path=self.path,
+            )
+
+        self.assertEqual(
+            self.path.read_bytes(),
+            original_content,
+        )
+
+    def test_reuse_unknown_record(self):
+        original_content = self.path.read_bytes()
+
+        with self.assertRaisesRegex(ValueError, "not found"):
+            record_reuse(
+                record_id="MF-UNKNOWN",
+                case_id="MF-REUSE",
+                validation=self.validation,
+                path=self.path,
+            )
+
+        self.assertEqual(
+            self.path.read_bytes(),
+            original_content,
+        )
+
+    def test_reuse_write_failure(self):
+        self.register()
+        original_content = self.path.read_bytes()
+
+        with patch(
+            "mindforge.registry.os.replace",
+            side_effect=OSError("Simulated write failure"),
+        ):
+            with self.assertRaises(OSError):
+                record_reuse(
+                    record_id="MF-TEST",
+                    case_id="MF-REUSE",
+                    validation=self.validation,
+                    path=self.path,
+                )
 
         self.assertEqual(
             self.path.read_bytes(),
