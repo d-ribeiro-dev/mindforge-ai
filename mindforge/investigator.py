@@ -5,7 +5,8 @@ from time import perf_counter
 
 from mindforge.semantic import create_client
 
-MODEL = "zai-org/GLM-5.3-Flash:relay"
+MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+REASONING_EFFORT = "none"
 MAX_OUTPUT_TOKENS = 8192
 
 SYSTEM_PROMPT = """
@@ -88,6 +89,9 @@ def investigate(
             },
         ],
         response_format={"type": "json_object"},
+        extra_body={
+            "reasoning_effort": REASONING_EFFORT,
+        },
         max_completion_tokens=MAX_OUTPUT_TOKENS,
         temperature=0,
         read_timeout_s=120,
@@ -128,11 +132,14 @@ def investigate(
     for reference in report["knowledge_references"]:
         if not isinstance(reference, str) or reference not in allowed_ids:
             raise ValueError("Unknown knowledge reference.")
+
     return {
         "model": MODEL,
+        "reasoning_effort": REASONING_EFFORT,
         "report": report,
         "usage": response.get("usage", {}),
         "duration_seconds": round(elapsed, 3),
         "request_id": response.get("id"),
+        "execution_metadata": response.get("request", {}),
         "status": "pending_validation",
     }

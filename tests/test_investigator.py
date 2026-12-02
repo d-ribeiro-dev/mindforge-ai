@@ -116,6 +116,75 @@ class TestInvestigator(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown knowledge reference"):
             self.run_investigation([{"id": "MF-001"}])
 
+    @patch("mindforge.investigator.create_client")
+    def test_model_configuration(self, mock_client):
+        mock_chat = mock_client.return_value.chat_completions
+        mock_chat.return_value = mock_response(valid_report())
+
+        result = self.run_investigation()
+
+        mock_chat.assert_called_once()
+        arguments = mock_chat.call_args.kwargs
+
+        self.assertEqual(
+            arguments["model"],
+            "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        )
+        self.assertEqual(
+            arguments["extra_body"]["reasoning_effort"],
+            "none",
+        )
+        self.assertEqual(
+            arguments["response_format"],
+            {"type": "json_object"},
+        )
+        self.assertEqual(
+            result["model"],
+            arguments["model"],
+        )
+        self.assertEqual(result["reasoning_effort"], "none")
+
+    @patch("mindforge.investigator.create_client")
+    def test_execution_metadata(self, mock_client):
+        response = mock_response(valid_report())
+
+        metadata = {
+            "id": "execution-test",
+            "served_by": "remote",
+            "upstream": "sie-relay",
+            "credits_debited": 3,
+            "execution_identity_sha256": "test-identity",
+            "execution_binding_sha256": "test-binding",
+        }
+
+        response["request"] = metadata
+
+        mock_client.return_value.chat_completions.return_value = (
+            response
+        )
+
+        result = self.run_investigation()
+
+        self.assertEqual(
+            result["execution_metadata"],
+            metadata,
+        )
+        self.assertEqual(
+            result["request_id"],
+            "test-request",
+        )
+
+    @patch("mindforge.investigator.create_client")
+    def test_missing_execution_metadata(self, mock_client):
+        mock_client.return_value.chat_completions.return_value = (
+            mock_response(valid_report())
+        )
+
+        result = self.run_investigation()
+
+        self.assertEqual(result["execution_metadata"], {})
+        self.assertEqual(result["status"], "pending_validation")
+
 
 if __name__ == "__main__":
     unittest.main()
