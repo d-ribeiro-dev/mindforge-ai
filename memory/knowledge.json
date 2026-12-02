@@ -71,6 +71,29 @@
           ],
           "validation_method": "manual_review"
         }
+      },
+      {
+        "case_id": "MF-001",
+        "timestamp": "2026-12-02T20:33:09.235268+00:00",
+        "validation": {
+          "status": "validated",
+          "results": {
+            "before": "failed",
+            "after": "passed",
+            "regression": "passed"
+          },
+          "evidence_references": [
+            "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:before:2026-12-02T20:30:09.619290+00:00",
+            "MF-001_2026-12-02T20-30-08.797575+00-00_5915718504120134.patch",
+            "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:after:2026-12-02T20:31:22.515924+00:00",
+            "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:regression:2026-12-02T20:31:23.089521+00:00"
+          ],
+          "human_approved": true,
+          "reasons": [
+            "Reviewed execution evidence meets validation criteria."
+          ],
+          "validation_method": "manual_review"
+        }
       }
     ],
     "revision_history": [],
