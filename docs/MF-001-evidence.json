@@ -1,0 +1,86 @@
+﻿{
+    "case_id": "MF-001",
+    "report_type": "Selected public execution evidence",
+    "experiment_type": "integrated_known_case",
+    "repository": "https://github.com/psf/black",
+    "provenance": {
+        "pull_request": 4854,
+        "historical_fix_commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3",
+        "historical_fix_commit_role": "Source of previously documented engineering knowledge.",
+        "base_commit_role": "Historical defective version used as the experimental baseline."
+    },
+    "base_commit": "efad911ff4f7855ffdc06886579ca8cd2b93733f",
+    "target_file": "src/black/linegen.py",
+    "original_source_sha256": "c8e70bc378844f667e5449abbc24911dc47790d4608ddaf00f501e3618d9a814",
+    "patch_reference": "MF-001.patch",
+    "cycle_status": "resolved",
+    "retrieval_mode": "semantic",
+    "exit_code_context": {
+        "historical_black_cli_failure": 123,
+        "controlled_reproduction_failure": 1,
+        "successful_execution": 0,
+        "explanation": "The historical Black CLI execution and the controlled Python reproduction script use different exit code conventions. Both represent failure before correction."
+    },
+    "execution_evidence": [
+        {
+            "operation_id": "before",
+            "timestamp": "2026-12-02T21:01:54.723348+00:00",
+            "status": "completed",
+            "exit_code": 1,
+            "duration_seconds": 0.46,
+            "human_approved": true,
+            "result": "failed",
+            "description": "Known AssertionError reproduced before correction."
+        },
+        {
+            "operation_id": "after",
+            "timestamp": "2026-12-02T21:02:34.709693+00:00",
+            "status": "completed",
+            "exit_code": 0,
+            "duration_seconds": 0.51,
+            "human_approved": true,
+            "result": "passed",
+            "description": "Controlled reproduction passed after correction."
+        },
+        {
+            "operation_id": "regression",
+            "timestamp": "2026-12-02T21:02:35.229996+00:00",
+            "status": "completed",
+            "exit_code": 0,
+            "duration_seconds": 78.234,
+            "human_approved": true,
+            "result": "passed",
+            "test_suite": "tests/test_format.py",
+            "tests_passed": 197,
+            "tests_failed": 0
+        }
+    ],
+    "learning": {
+        "status": "reuse_recorded",
+        "record_id": "MF-001",
+        "case_id": "MF-001",
+        "total_reuses": 3,
+        "total_records": 4
+    },
+    "reproducibility": {
+        "platform": "Windows",
+        "python_version": "3.12.16",
+        "independent_candidate_installations": 2,
+        "same_host": true,
+        "cross_platform_verified": false,
+        "fully_independent_environment_verified": false,
+        "setup_script": "experiments/setup_black_candidate.ps1"
+    },
+    "limitations": [
+        "Known case already present in memory.",
+        "Human-supervised correction.",
+        "No process-level sandbox.",
+        "Knowledge transfer not established.",
+        "Full Black test suite not executed.",
+        "Candidate installations were tested on the same physical machine.",
+        "MindForge environment, knowledge base and embedding cache were shared.",
+        "Semantic retrieval superiority has not been established.",
+        "This report contains selected execution evidence rather than the complete internal audit log."
+    ],
+    "patch_sha256": "5915718504120134e1109b51f9cf858581fc6683be924302ffe67834abedc033"
+}

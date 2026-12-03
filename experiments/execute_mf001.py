@@ -18,8 +18,14 @@ from mindforge.executor import ApprovedOperation, ControlledExecutor
 from mindforge.registry import record_reuse
 
 
-RESEARCH_ROOT = Path(r"F:\mindforge-research")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+RESEARCH_ROOT = Path(
+    os.environ.get(
+        "MINDFORGE_RESEARCH_ROOT",
+        str(PROJECT_ROOT.parent / "mindforge-research"),
+    )
+).expanduser().resolve()
 
 CANDIDATE = RESEARCH_ROOT / "black-candidate"
 
