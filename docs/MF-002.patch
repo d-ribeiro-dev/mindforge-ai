@@ -1,0 +1,35 @@
+diff --git a/src/black/comments.py b/src/black/comments.py
+--- a/src/black/comments.py
++++ b/src/black/comments.py
+@@ -659,7 +659,31 @@
+             body_node = _find_compound_statement_context(parent)
+             if body_node is not None:
+                 header_nodes = _get_compound_statement_header(body_node, parent)
++                if not header_nodes:
++                    # Single-statement one-line compound (e.g. `with ...: body`).
++                    # The backward traversal above can drop the leading keyword
++                    # (such as `with`), so recover the full header explicitly.
++                    compound_stmt = body_node.parent
++                    if (
++                        compound_stmt is not None
++                        and compound_stmt.type in _COMPOUND_STATEMENTS
++                    ):
++                        header_nodes = []
++                        for child in compound_stmt.children:
++                            if child is body_node:
++                                break
++                            if isinstance(child, Leaf):
++                                if child.type not in (token.NEWLINE, token.INDENT):
++                                    header_nodes.append(child)
++                            else:
++                                header_nodes.extend(child.leaves())
+                 if header_nodes:
++                    # Avoid duplicating header leaves already collected by the
++                    # backward traversal above.
++                    existing = {id(node) for node in ignored_nodes}
++                    header_nodes = [
++                        node for node in header_nodes if id(node) not in existing
++                    ]
+                     ignored_nodes = header_nodes + ignored_nodes
+ 
+         yield from ignored_nodes

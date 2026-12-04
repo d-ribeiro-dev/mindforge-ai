@@ -1,0 +1,19 @@
+diff --git a/src/black/comments.py b/src/black/comments.py
+--- a/src/black/comments.py
++++ b/src/black/comments.py
+@@ -614,7 +614,14 @@
+         prev_sibling = parent.prev_sibling
+ 
+     if prev_sibling is not None:
+-        leaf.prefix = leaf.prefix[comment.consumed :]
++        consumed_prefix = leaf.prefix[: comment.consumed]
++        remaining_prefix = leaf.prefix[comment.consumed :]
++        # `list_comments` counts a trailing newline as part of `consumed`.
++        # Preserve that newline so nested `# fmt: skip` directives do not
++        # collapse a closing bracket onto the comment line.
++        if consumed_prefix.endswith("\n") and not remaining_prefix.startswith("\n"):
++            remaining_prefix = "\n" + remaining_prefix
++        leaf.prefix = remaining_prefix
+ 
+         if Preview.fix_fmt_skip_in_one_liners not in mode:
+             siblings = [prev_sibling]

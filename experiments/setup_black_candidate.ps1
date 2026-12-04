@@ -35,6 +35,14 @@ if ($LASTEXITCODE -ne 0) {
     throw "Git clone failed."
 }
 
+Write-Host "Configuring deterministic line endings..."
+
+& $Git.Source -C $Destination config --local core.autocrlf true
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Git line ending configuration failed."
+}
+
 Write-Host "Checking out authorized commit..."
 
 & $Git.Source -C $Destination checkout --detach $ExpectedCommit

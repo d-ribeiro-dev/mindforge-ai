@@ -1,0 +1,1430 @@
+{
+  "case_id": "MF-002",
+  "experiment_type": "integrated_knowledge_transfer",
+  "base_commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3",
+  "target_file": "src/black/comments.py",
+  "original_source_sha256": "4a8556df658f935af01cd1ab42c22458528edddbf0c4263b3b438640d6f20834",
+  "cycle": {
+    "case_id": "MF-002",
+    "mode": "semantic",
+    "target_file": "src/black/comments.py",
+    "max_attempts": 2,
+    "status": "resolved",
+    "before": {
+      "result": "failed",
+      "execution": {
+        "operation_id": "before",
+        "timestamp": "2026-12-03T23:22:57.480736+00:00",
+        "human_approved": true,
+        "status": "completed",
+        "exit_code": 1,
+        "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:4: with\n",
+        "stderr": "",
+        "duration_seconds": 0.649
+      },
+      "evidence_references": [
+        "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:22:57.480736+00:00"
+      ]
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "rejected",
+        "investigation": {
+          "requested_mode": "semantic",
+          "retrieval": {
+            "method": "semantic",
+            "fallback": false,
+            "results": [
+              {
+                "record": {
+                  "id": "MF-001",
+                  "status": "approved",
+                  "evidence_level": "runtime_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/linegen.py",
+                    "function": "visit_tname"
+                  },
+                  "symptoms": [
+                    "Formatting fails on annotated parameters with fmt skip.",
+                    "AssertionError during syntax tree processing."
+                  ],
+                  "root_cause": "An assertion assumes that the syntax node always contains exactly three children.",
+                  "solution": "Guard the operation according to the actual number of children.",
+                  "failure_pattern": "Unsafe assumptions about syntax tree structure.",
+                  "applicability": [
+                    "Syntax tree traversal",
+                    "Optional syntax elements",
+                    "Formatting directives"
+                  ],
+                  "validation": {
+                    "method": "Local execution before and after correction",
+                    "before_exit_code": 123,
+                    "after_exit_code": 0
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/fmtskip10.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Validate node structure before accessing children.",
+                    "Investigate syntax variants affected by formatting directives."
+                  ],
+                  "known_limitations": [
+                    "Knowledge transfer to other defects has not been demonstrated."
+                  ],
+                  "related_cases": [],
+                  "tags": [
+                    "ast",
+                    "assertion",
+                    "fmt-skip",
+                    "formatting"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4854,
+                    "commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3"
+                  },
+                  "reuse_history": [
+                    {
+                      "case_id": "MF-001-candidate",
+                      "timestamp": "2026-12-02T17:39:12.152889+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "executions/MF-001-candidate.json",
+                          "MF-001-candidate.patch"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-02T20:33:09.235268+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:before:2026-12-02T20:30:09.619290+00:00",
+                          "MF-001_2026-12-02T20-30-08.797575+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:after:2026-12-02T20:31:22.515924+00:00",
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:regression:2026-12-02T20:31:23.089521+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-02T21:04:41.031191+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:before:2026-12-02T21:01:54.723348+00:00",
+                          "MF-001_2026-12-02T21-01-54.197476+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:after:2026-12-02T21:02:34.709693+00:00",
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:regression:2026-12-02T21:02:35.229996+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-03T18:43:31.365246+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:before:2026-12-03T18:41:54.743088+00:00",
+                          "MF-001_2026-12-03T18-41-53.871769+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:after:2026-12-03T18:42:02.988915+00:00",
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:regression:2026-12-03T18:42:03.537487+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    }
+                  ],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6441607475280762,
+                "method": "semantic"
+              },
+              {
+                "record": {
+                  "id": "MF-004",
+                  "status": "approved",
+                  "evidence_level": "source_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/comments.py",
+                    "function": "_handle_comment_only_fmt_block"
+                  },
+                  "symptoms": [
+                    "Comments preceding protected formatting blocks disappear."
+                  ],
+                  "root_cause": "Source changes indicate incorrect preservation of prefix content and processing of previously converted comment nodes.",
+                  "solution": "Preserve preceding comments, avoid reprocessing converted nodes and process prefix comments separately.",
+                  "failure_pattern": "Loss of surrounding information during syntax transformation.",
+                  "applicability": [
+                    "Comment processing",
+                    "Prefix preservation",
+                    "Repeated syntax transformations"
+                  ],
+                  "validation": {
+                    "method": "Upstream correction and test inspection",
+                    "local_execution": false
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/jupytext_markdown_fmt.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Preserve information adjacent to transformed elements.",
+                    "Avoid processing already converted nodes."
+                  ],
+                  "known_limitations": [
+                    "Individual causal contributions have not been isolated.",
+                    "Local reproduction is pending."
+                  ],
+                  "related_cases": [
+                    "MF-005"
+                  ],
+                  "tags": [
+                    "comments",
+                    "prefix",
+                    "transformation",
+                    "fmt-off"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4845,
+                    "commit": "efad911ff4f7855ffdc06886579ca8cd2b93733f"
+                  },
+                  "reuse_history": [],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6103144884109497,
+                "method": "semantic"
+              },
+              {
+                "record": {
+                  "id": "MF-005",
+                  "status": "approved",
+                  "evidence_level": "source_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/comments.py",
+                    "function": "convert_one_fmt_off_pair"
+                  },
+                  "symptoms": [
+                    "Protected comments are reformatted.",
+                    "Formatting directives do not preserve expected spacing."
+                  ],
+                  "root_cause": "Source changes indicate incomplete handling of comment-only protected blocks and normalization of directive comments.",
+                  "solution": "Handle comment-only blocks separately and preserve formatting directive comments.",
+                  "failure_pattern": "Transformation violates explicit preservation constraints.",
+                  "applicability": [
+                    "Formatting directives",
+                    "Comment-only blocks",
+                    "Protected content"
+                  ],
+                  "validation": {
+                    "method": "Upstream correction and test inspection",
+                    "local_execution": false
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/fmtonoff.py",
+                      "origin": "upstream"
+                    },
+                    {
+                      "reference": "tests/data/cases/fmtskip7.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Respect explicit transformation boundaries.",
+                    "Consider inputs without conventional syntax nodes.",
+                    "Check adjacent content when modifying protected blocks."
+                  ],
+                  "known_limitations": [
+                    "Local reproduction is pending.",
+                    "A causal relationship with MF-004 has not been established."
+                  ],
+                  "related_cases": [
+                    "MF-004"
+                  ],
+                  "tags": [
+                    "comments",
+                    "fmt-off",
+                    "fmt-skip",
+                    "preservation"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4811,
+                    "commit": "b895a73fd4997657a80f2f3f2785c5d496739f6e"
+                  },
+                  "reuse_history": [],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6050835847854614,
+                "method": "semantic"
+              }
+            ]
+          },
+          "investigation": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "reasoning_effort": "none",
+            "report": {
+              "summary": "In preview mode with `Preview.fix_fmt_skip_in_one_liners`, `_generate_ignored_nodes_from_fmt_skip` walks backwards from the `# fmt: skip` comment collecting nodes on the same line. For a one-line `with` statement, the backward walk climbs out of the `with_stmt` and collects the `with` keyword (and other header leaves) as ignored nodes. When Black later reconstructs the line from these ignored nodes, the `with` keyword is missing from the ignored set, producing an invalid line that fails to parse (`Cannot parse: 1:4: with`). The compound-statement header recovery helper only handles semicolon-separated bodies, so it does not restore the `with` header for a single simple-statement body.",
+              "hypotheses": [
+                {
+                  "reasoning": "The observed ignored nodes include `open`, `(`, `\"file.txt\"`, `)`, `as`, `f`, `:`, and the body `expr_stmt`, but NOT the `with` keyword. The backward traversal in the preview branch (lines 641-656) climbs from the body's `simple_stmt` up through the `with_stmt` and collects header leaves, but the `with` keyword leaf is dropped (likely because the loop terminates on a NEWLINE/INDENT boundary or because the parent-climb step skips the first child). The result is an ignored-node set that omits `with`, so the reconstructed line begins with `open(...) as f: ...` and fails to parse.",
+                  "verification": "Instrument `_generate_ignored_nodes_from_fmt_skip` to log `ignored_nodes` for the reproduction input; confirm `with` is absent. Then confirm that including the `with` leaf (or the full header) makes the output parse and round-trip."
+                },
+                {
+                  "reasoning": "`_get_compound_statement_header` only returns header leaves when `_should_keep_compound_statement_inline` is true, which requires a SEMI in the body. A single-statement body (`content = f.read()`) has no semicolon, so the header (including `with`) is never re-added. This is consistent with the observed missing `with` keyword.",
+                  "verification": "Add a temporary print in `_get_compound_statement_header` for the reproduction input; confirm it returns `[]` because no SEMI is present."
+                }
+              ],
+              "evidence": [
+                "Reproduction input: `with open(\"file.txt\") as f:    content = f.read() # fmt: skip\\n` with `black.Mode(preview=True)`.",
+                "Observed syntax tree shows `with_stmt` containing `asexpr_test`, `COLON`, and `simple_stmt` with `NEWLINE: # fmt: skip`.",
+                "Observed ignored nodes include `open`, `(`, `\"file.txt\"`, `)`, `as`, `f`, `:`, and `expr_stmt: content = f.read()`, but NOT the `with` keyword.",
+                "Error: `InvalidInput: Cannot parse: 1:4: with.`",
+                "`_should_keep_compound_statement_inline` returns True only when a SEMI is present in the body; the reproduction body has no semicolon.",
+                "`_get_compound_statement_header` returns `[]` when `_should_keep_compound_statement_inline` is False."
+              ],
+              "knowledge_references": [
+                "MF-001",
+                "MF-005"
+              ],
+              "proposed_tests": [
+                {
+                  "expected_behavior": "Formatting the one-line `with` statement with `# fmt: skip` in preview mode preserves the source exactly and is idempotent.",
+                  "code": "import black\n\ndef test_fmt_skip_one_line_with_preview():\n    src = 'with open(\"file.txt\") as f:    content = f.read() # fmt: skip\\n'\n    mode = black.Mode(preview=True)\n    once = black.format_str(src, mode=mode)\n    assert once == src\n    twice = black.format_str(once, mode=mode)\n    assert twice == once\n"
+                },
+                {
+                  "expected_behavior": "The same input without preview mode should also round-trip (baseline sanity).",
+                  "code": "import black\n\ndef test_fmt_skip_one_line_with_stable():\n    src = 'with open(\"file.txt\") as f:    content = f.read() # fmt: skip\\n'\n    mode = black.Mode(preview=False)\n    once = black.format_str(src, mode=mode)\n    assert once == src\n"
+                }
+              ],
+              "suggested_correction": "In the preview branch of `_generate_ignored_nodes_from_fmt_skip`, after computing `ignored_nodes`, ensure the compound-statement header (including the leading keyword such as `with`) is included when the body is a single simple statement on the same line. The simplest fix is to relax `_should_keep_compound_statement_inline` so that a one-line compound statement with a single simple-statement body (no semicolon) also qualifies, OR to explicitly prepend the compound statement's header leaves when `_find_compound_statement_context` returns a body node. The proposed replacement below extends the header-recovery path to also cover the single-statement case by prepending the header leaves whenever a compound-statement context is found and the header is not already present.",
+              "uncertainties": [
+                "The exact reason the `with` keyword is dropped by the backward traversal (loop termination on NEWLINE/INDENT vs. parent-climb skipping the first child) is not fully isolated from the supplied evidence.",
+                "Whether relaxing `_should_keep_compound_statement_inline` would regress the semicolon-separated cases covered by existing tests (e.g., `fmtskip10.py`) requires validation.",
+                "The intended upstream fix may differ; the proposal is a minimal local correction and must be validated against the full test suite."
+              ],
+              "original_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes",
+              "replacement_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if not header_nodes:\n                    # Single-statement one-line compound (e.g. `with ...: body`).\n                    # The backward traversal above can drop the leading keyword\n                    # (such as `with`), so recover the full header explicitly.\n                    compound_stmt = body_node.parent\n                    if (\n                        compound_stmt is not None\n                        and compound_stmt.type in _COMPOUND_STATEMENTS\n                    ):\n                        header_nodes = []\n                        for child in compound_stmt.children:\n                            if child is body_node:\n                                break\n                            if isinstance(child, Leaf):\n                                if child.type not in (token.NEWLINE, token.INDENT):\n                                    header_nodes.append(child)\n                            else:\n                                header_nodes.extend(child.leaves())\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes"
+            },
+            "usage": {
+              "prompt_tokens": 5553,
+              "completion_tokens": 1676,
+              "total_tokens": 7229,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "credits_charged": 368,
+              "credits_charged_decimal": "368.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63"
+            },
+            "duration_seconds": 7.265,
+            "request_id": "chatcmpl-01a23e37-eaef-7ca2-b3ea-317321f285c8",
+            "execution_metadata": {
+              "id": "01a23e37-eaef-7ca2-b3ea-317321f285c8",
+              "credits_debited": 368,
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "credits_debited_decimal": "368.000000",
+              "usage": {
+                "input_tokens": 5553,
+                "output_tokens": 1676,
+                "credits_charged": 368,
+                "rate_book_version": "2026-11-29-production-bootstrap-v63",
+                "credits_charged_decimal": "368.000000"
+              },
+              "execution_identity_sha256": "bff40adc8cb111559b4f219eb9021bb4be1f0142b1c67a1969bc95a47cc9ea30",
+              "execution_binding_sha256": "789298662161eb21627ce8fbe5b9d1ccef3aef6952fda83bc9d85137471167b4",
+              "served_by": "remote",
+              "upstream": "sie-relay"
+            },
+            "status": "pending_validation"
+          },
+          "status": "pending_validation"
+        },
+        "correction": "In the preview branch of `_generate_ignored_nodes_from_fmt_skip`, after computing `ignored_nodes`, ensure the compound-statement header (including the leading keyword such as `with`) is included when the body is a single simple statement on the same line. The simplest fix is to relax `_should_keep_compound_statement_inline` so that a one-line compound statement with a single simple-statement body (no semicolon) also qualifies, OR to explicitly prepend the compound statement's header leaves when `_find_compound_statement_context` returns a body node. The proposed replacement below extends the header-recovery path to also cover the single-statement case by prepending the header leaves whenever a compound-statement context is found and the header is not already present.",
+        "proposal": {
+          "target_file": "src/black/comments.py",
+          "original_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes",
+          "replacement_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if not header_nodes:\n                    # Single-statement one-line compound (e.g. `with ...: body`).\n                    # The backward traversal above can drop the leading keyword\n                    # (such as `with`), so recover the full header explicitly.\n                    compound_stmt = body_node.parent\n                    if (\n                        compound_stmt is not None\n                        and compound_stmt.type in _COMPOUND_STATEMENTS\n                    ):\n                        header_nodes = []\n                        for child in compound_stmt.children:\n                            if child is body_node:\n                                break\n                            if isinstance(child, Leaf):\n                                if child.type not in (token.NEWLINE, token.INDENT):\n                                    header_nodes.append(child)\n                            else:\n                                header_nodes.extend(child.leaves())\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes"
+        },
+        "correction_patch": "diff --git a/src/black/comments.py b/src/black/comments.py\n--- a/src/black/comments.py\n+++ b/src/black/comments.py\n@@ -659,6 +659,24 @@\n             body_node = _find_compound_statement_context(parent)\r\n             if body_node is not None:\r\n                 header_nodes = _get_compound_statement_header(body_node, parent)\r\n+                if not header_nodes:\r\n+                    # Single-statement one-line compound (e.g. `with ...: body`).\r\n+                    # The backward traversal above can drop the leading keyword\r\n+                    # (such as `with`), so recover the full header explicitly.\r\n+                    compound_stmt = body_node.parent\r\n+                    if (\r\n+                        compound_stmt is not None\r\n+                        and compound_stmt.type in _COMPOUND_STATEMENTS\r\n+                    ):\r\n+                        header_nodes = []\r\n+                        for child in compound_stmt.children:\r\n+                            if child is body_node:\r\n+                                break\r\n+                            if isinstance(child, Leaf):\r\n+                                if child.type not in (token.NEWLINE, token.INDENT):\r\n+                                    header_nodes.append(child)\r\n+                            else:\r\n+                                header_nodes.extend(child.leaves())\r\n                 if header_nodes:\r\n                     ignored_nodes = header_nodes + ignored_nodes\r\n \r\n",
+        "proposal_validation": {
+          "valid": true,
+          "correction_patch": "diff --git a/src/black/comments.py b/src/black/comments.py\n--- a/src/black/comments.py\n+++ b/src/black/comments.py\n@@ -659,6 +659,24 @@\n             body_node = _find_compound_statement_context(parent)\r\n             if body_node is not None:\r\n                 header_nodes = _get_compound_statement_header(body_node, parent)\r\n+                if not header_nodes:\r\n+                    # Single-statement one-line compound (e.g. `with ...: body`).\r\n+                    # The backward traversal above can drop the leading keyword\r\n+                    # (such as `with`), so recover the full header explicitly.\r\n+                    compound_stmt = body_node.parent\r\n+                    if (\r\n+                        compound_stmt is not None\r\n+                        and compound_stmt.type in _COMPOUND_STATEMENTS\r\n+                    ):\r\n+                        header_nodes = []\r\n+                        for child in compound_stmt.children:\r\n+                            if child is body_node:\r\n+                                break\r\n+                            if isinstance(child, Leaf):\r\n+                                if child.type not in (token.NEWLINE, token.INDENT):\r\n+                                    header_nodes.append(child)\r\n+                            else:\r\n+                                header_nodes.extend(child.leaves())\r\n                 if header_nodes:\r\n                     ignored_nodes = header_nodes + ignored_nodes\r\n \r\n",
+          "patch_sha256": "371bf4c0b2eb45448e0b417232638e12c4ce1be7e8a552076923eff3d8431635"
+        },
+        "human_approved": true,
+        "execution": {
+          "status": "completed",
+          "patch_file": "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+          "patch_sha256": "371bf4c0b2eb45448e0b417232638e12c4ce1be7e8a552076923eff3d8431635",
+          "after": "failed",
+          "regression": "failed",
+          "evidence_references": [
+            "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:23:15.352530+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:23:15.964956+00:00"
+          ],
+          "baseline_restored": true,
+          "corrected_source_sha256": "096e4ce1f1999c4004a285335cd7a70511adcf76094474fd59a93ed8eeaf965b",
+          "after_execution": {
+            "operation_id": "after",
+            "timestamp": "2026-12-03T23:23:15.352530+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 1,
+            "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:45: with open(\"file.txt\") as f: open(\"file.txt\") as f:    content = f.read() # fmt: skip\n",
+            "stderr": "",
+            "duration_seconds": 0.611
+          },
+          "regression_execution": {
+            "operation_id": "regression",
+            "timestamp": "2026-12-03T23:23:15.964956+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 1,
+            "stdout": "...................................................F.....F.............. [ 36%]\n........................................................................ [ 73%]\n.....................................................                    [100%]\n================================== FAILURES ===================================\n________________________ test_simple_format[fmtskip10] ________________________\n\nfilename = 'fmtskip10'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\ntests\\util.py:109: in assert_format\n    _assert_format_inner(\ntests\\util.py:171: in _assert_format_inner\n    actual = black.format_str(source, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1221: in format_str\n    return _format_str_once(dst_contents, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1233: in _format_str_once\n    src_node = lib2to3_parse(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc_txt = 'def foo():def foo(): return \"mock\"  # fmt: skip\\nif True:if True: print(\"yay\")  # fmt: skip\\nfor i in range(10):for i...for c in \"A very long string that would normally generate some kind of collapse, since it is this long\"] # fmt: skip\\n'\ntarget_versions = set()\n\n    def lib2to3_parse(\n        src_txt: str, target_versions: Collection[TargetVersion] = ()\n    ) -> Node:\n        \"\"\"Given a string with source, return the lib2to3 Node.\"\"\"\n        if not src_txt.endswith(\"\\n\"):\n            src_txt += \"\\n\"\n    \n        grammars = get_grammars(set(target_versions))\n        if target_versions:\n            max_tv = max(target_versions, key=lambda tv: tv.value)\n            tv_str = f\" for target version {max_tv.pretty()}\"\n        else:\n            tv_str = \"\"\n    \n        errors = {}\n        for grammar in grammars:\n            drv = driver.Driver(grammar)\n            try:\n                result = drv.parse_string(src_txt, False)\n                break\n    \n            except ParseError as pe:\n                lineno, column = pe.context[1]\n                lines = src_txt.splitlines()\n                try:\n                    faulty_line = lines[lineno - 1]\n                except IndexError:\n                    faulty_line = \"<line number missing in source>\"\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {faulty_line}\"\n                )\n    \n            except TokenError as te:\n                # In edge cases these are raised; and typically don't have a \"faulty_line\".\n                lineno, column = te.args[1]\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {te.args[0]}\"\n                )\n    \n        else:\n            # Choose the latest version when raising the actual parsing error.\n            assert len(errors) >= 1\n            exc = errors[max(errors)]\n>           raise exc from None\nE           black.parsing.InvalidInput: Cannot parse: 1:10: def foo():def foo(): return \"mock\"  # fmt: skip\n\nsrc\\black\\parsing.py:98: InvalidInput\n________________________ test_simple_format[fmtskip6] _________________________\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n>           _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n\ntests\\util.py:120: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\util.py:182: in _assert_format_inner\n    black.assert_equivalent(source, actual)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\ndst = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:if True:                pass  # fmt: skip\\n'\n\n    def assert_equivalent(src: str, dst: str) -> None:\n        \"\"\"Raise AssertionError if `src` and `dst` aren't equivalent.\"\"\"\n        try:\n            src_ast = parse_ast(src)\n        except Exception as exc:\n            raise ASTSafetyError(\n                \"cannot use --safe with this file; failed to parse source file AST: \"\n                f\"{exc}\\n\"\n                \"This could be caused by running Black with an older Python version \"\n                \"that does not support new syntax used in your source file.\"\n            ) from exc\n    \n        try:\n            dst_ast = parse_ast(dst)\n        except Exception as exc:\n            log = dump_to_file(\"\".join(traceback.format_tb(exc.__traceback__)), dst)\n>           raise ASTSafetyError(\n                f\"INTERNAL ERROR: {_black_info()} produced invalid code: {exc}. \"\n                \"Please report a bug on https://github.com/psf/black/issues.  \"\n                f\"This invalid output might be helpful: {log}\"\n            ) from None\nE           black.parsing.ASTSafetyError: INTERNAL ERROR: Black 25.11.1.dev7+g300d1d8f8 on Python (CPython) 3.12.16 produced invalid code: invalid syntax (<unknown>, line 4). Please report a bug on https://github.com/psf/black/issues.  This invalid output might be helpful: \nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\__init__.py\", line 1595, in assert_equivalent\nE               dst_ast = parse_ast(dst)\nE                         ^^^^^^^^^^^^^^\nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\parsing.py\", line 156, in parse_ast\nE               raise SyntaxError(first_error)\nE           \nE           class A:\nE               def f(self):\nE                   for line in range(10):\nE                       if True:if True:                pass  # fmt: skip\n\nsrc\\black\\__init__.py:1598: ASTSafetyError\n\nThe above exception was the direct cause of the following exception:\n\nfilename = 'fmtskip6'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n            _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n        except Exception as e:\n            text = (\n                \"unstable\"\n                if mode.unstable\n                else \"non-preview\" if mode.preview else \"preview\"\n            )\n>           raise FormatFailure(\n                f\"Black crashed formatting this case in {text} mode.\"\n            ) from e\nE           tests.util.FormatFailure: Black crashed formatting this case in preview mode.\n\ntests\\util.py:134: FormatFailure\n=========================== short test summary info ===========================\nFAILED tests/test_format.py::test_simple_format[fmtskip10] - black.parsing.In...\nFAILED tests/test_format.py::test_simple_format[fmtskip6] - tests.util.Format...\n2 failed, 195 passed in 83.75s (0:01:23)\n",
+            "stderr": "",
+            "duration_seconds": 84.949
+          }
+        },
+        "validation": {
+          "status": "rejected",
+          "results": {
+            "before": "failed",
+            "after": "failed",
+            "regression": "failed"
+          },
+          "evidence_references": [
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:22:57.480736+00:00",
+            "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:23:15.352530+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:23:15.964956+00:00"
+          ],
+          "human_approved": false,
+          "reasons": [
+            "Proposed correction failed.",
+            "Regression tests failed."
+          ],
+          "validation_method": "manual_review"
+        },
+        "baseline_recheck": {
+          "result": "failed",
+          "execution": {
+            "operation_id": "before",
+            "timestamp": "2026-12-03T23:24:41.442622+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 1,
+            "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:4: with\n",
+            "stderr": "",
+            "duration_seconds": 0.528
+          },
+          "evidence_references": [
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:24:41.442622+00:00"
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "status": "validated",
+        "investigation": {
+          "requested_mode": "semantic",
+          "retrieval": {
+            "method": "semantic",
+            "fallback": false,
+            "results": [
+              {
+                "record": {
+                  "id": "MF-001",
+                  "status": "approved",
+                  "evidence_level": "runtime_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/linegen.py",
+                    "function": "visit_tname"
+                  },
+                  "symptoms": [
+                    "Formatting fails on annotated parameters with fmt skip.",
+                    "AssertionError during syntax tree processing."
+                  ],
+                  "root_cause": "An assertion assumes that the syntax node always contains exactly three children.",
+                  "solution": "Guard the operation according to the actual number of children.",
+                  "failure_pattern": "Unsafe assumptions about syntax tree structure.",
+                  "applicability": [
+                    "Syntax tree traversal",
+                    "Optional syntax elements",
+                    "Formatting directives"
+                  ],
+                  "validation": {
+                    "method": "Local execution before and after correction",
+                    "before_exit_code": 123,
+                    "after_exit_code": 0
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/fmtskip10.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Validate node structure before accessing children.",
+                    "Investigate syntax variants affected by formatting directives."
+                  ],
+                  "known_limitations": [
+                    "Knowledge transfer to other defects has not been demonstrated."
+                  ],
+                  "related_cases": [],
+                  "tags": [
+                    "ast",
+                    "assertion",
+                    "fmt-skip",
+                    "formatting"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4854,
+                    "commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3"
+                  },
+                  "reuse_history": [
+                    {
+                      "case_id": "MF-001-candidate",
+                      "timestamp": "2026-12-02T17:39:12.152889+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "executions/MF-001-candidate.json",
+                          "MF-001-candidate.patch"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-02T20:33:09.235268+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:before:2026-12-02T20:30:09.619290+00:00",
+                          "MF-001_2026-12-02T20-30-08.797575+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:after:2026-12-02T20:31:22.515924+00:00",
+                          "MF-001_integrated_2026-12-02T20-30-08.797575+00-00.json:regression:2026-12-02T20:31:23.089521+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-02T21:04:41.031191+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:before:2026-12-02T21:01:54.723348+00:00",
+                          "MF-001_2026-12-02T21-01-54.197476+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:after:2026-12-02T21:02:34.709693+00:00",
+                          "MF-001_integrated_2026-12-02T21-01-54.197476+00-00.json:regression:2026-12-02T21:02:35.229996+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    },
+                    {
+                      "case_id": "MF-001",
+                      "timestamp": "2026-12-03T18:43:31.365246+00:00",
+                      "validation": {
+                        "status": "validated",
+                        "results": {
+                          "before": "failed",
+                          "after": "passed",
+                          "regression": "passed"
+                        },
+                        "evidence_references": [
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:before:2026-12-03T18:41:54.743088+00:00",
+                          "MF-001_2026-12-03T18-41-53.871769+00-00_5915718504120134.patch",
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:after:2026-12-03T18:42:02.988915+00:00",
+                          "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:regression:2026-12-03T18:42:03.537487+00:00"
+                        ],
+                        "human_approved": true,
+                        "reasons": [
+                          "Reviewed execution evidence meets validation criteria."
+                        ],
+                        "validation_method": "manual_review"
+                      }
+                    }
+                  ],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6441607475280762,
+                "method": "semantic"
+              },
+              {
+                "record": {
+                  "id": "MF-004",
+                  "status": "approved",
+                  "evidence_level": "source_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/comments.py",
+                    "function": "_handle_comment_only_fmt_block"
+                  },
+                  "symptoms": [
+                    "Comments preceding protected formatting blocks disappear."
+                  ],
+                  "root_cause": "Source changes indicate incorrect preservation of prefix content and processing of previously converted comment nodes.",
+                  "solution": "Preserve preceding comments, avoid reprocessing converted nodes and process prefix comments separately.",
+                  "failure_pattern": "Loss of surrounding information during syntax transformation.",
+                  "applicability": [
+                    "Comment processing",
+                    "Prefix preservation",
+                    "Repeated syntax transformations"
+                  ],
+                  "validation": {
+                    "method": "Upstream correction and test inspection",
+                    "local_execution": false
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/jupytext_markdown_fmt.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Preserve information adjacent to transformed elements.",
+                    "Avoid processing already converted nodes."
+                  ],
+                  "known_limitations": [
+                    "Individual causal contributions have not been isolated.",
+                    "Local reproduction is pending."
+                  ],
+                  "related_cases": [
+                    "MF-005"
+                  ],
+                  "tags": [
+                    "comments",
+                    "prefix",
+                    "transformation",
+                    "fmt-off"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4845,
+                    "commit": "efad911ff4f7855ffdc06886579ca8cd2b93733f"
+                  },
+                  "reuse_history": [],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6103144884109497,
+                "method": "semantic"
+              },
+              {
+                "record": {
+                  "id": "MF-005",
+                  "status": "approved",
+                  "evidence_level": "source_verified",
+                  "context": {
+                    "project": "Black",
+                    "component": "src/black/comments.py",
+                    "function": "convert_one_fmt_off_pair"
+                  },
+                  "symptoms": [
+                    "Protected comments are reformatted.",
+                    "Formatting directives do not preserve expected spacing."
+                  ],
+                  "root_cause": "Source changes indicate incomplete handling of comment-only protected blocks and normalization of directive comments.",
+                  "solution": "Handle comment-only blocks separately and preserve formatting directive comments.",
+                  "failure_pattern": "Transformation violates explicit preservation constraints.",
+                  "applicability": [
+                    "Formatting directives",
+                    "Comment-only blocks",
+                    "Protected content"
+                  ],
+                  "validation": {
+                    "method": "Upstream correction and test inspection",
+                    "local_execution": false
+                  },
+                  "regression_tests": [
+                    {
+                      "reference": "tests/data/cases/fmtonoff.py",
+                      "origin": "upstream"
+                    },
+                    {
+                      "reference": "tests/data/cases/fmtskip7.py",
+                      "origin": "upstream"
+                    }
+                  ],
+                  "lessons": [
+                    "Respect explicit transformation boundaries.",
+                    "Consider inputs without conventional syntax nodes.",
+                    "Check adjacent content when modifying protected blocks."
+                  ],
+                  "known_limitations": [
+                    "Local reproduction is pending.",
+                    "A causal relationship with MF-004 has not been established."
+                  ],
+                  "related_cases": [
+                    "MF-004"
+                  ],
+                  "tags": [
+                    "comments",
+                    "fmt-off",
+                    "fmt-skip",
+                    "preservation"
+                  ],
+                  "provenance": {
+                    "repository": "https://github.com/psf/black",
+                    "pull_request": 4811,
+                    "commit": "b895a73fd4997657a80f2f3f2785c5d496739f6e"
+                  },
+                  "reuse_history": [],
+                  "revision_history": [],
+                  "created_at": "2026-12-01"
+                },
+                "score": 0.6050835847854614,
+                "method": "semantic"
+              }
+            ]
+          },
+          "investigation": {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "reasoning_effort": "none",
+            "report": {
+              "summary": "In preview mode, `_generate_ignored_nodes_from_fmt_skip` builds the ignored-node list for a one-line `with ...: body  # fmt: skip` by walking backwards from the comment. The backward traversal stops at the first node whose prefix contains a newline, and the header-recovery path only fires for semicolon-separated bodies (`_should_keep_compound_statement_inline` requires a SEMI). For a single-statement one-line `with`, the header leaves (notably the `with` keyword) are never added to the ignored set, so Black re-emits the body without the `with` keyword, producing `with open(...) as f: open(...) as f: ...` and an InvalidInput. The previous attempt tried to recover the header by iterating `compound_stmt.children` up to `body_node`, but for the one-line form `body_node` is the `simple_stmt` whose parent is the `with_stmt`; the loop therefore collected the header leaves but the resulting output still duplicated the header (`with ... as f: open(...) as f: ...`), indicating the header leaves were already partially present in `ignored_nodes` and were prepended again, and the semicolon-only gate was bypassed in a way that also broke `fmtskip6`/`fmtskip10`.",
+              "hypotheses": [
+                {
+                  "reasoning": "The observed ignored nodes include `open`, `(`, `\"file.txt\"`, `)`, `as`, `f`, `:`, and the body `expr_stmt`, but not the `with` keyword. The backward traversal in the preview branch stops when it hits a node whose prefix contains a newline; for the first line of the file the `with` leaf's prefix is empty, but the traversal logic (`current_node.prev_sibling is None` -> move to parent) can skip past the `with` leaf because the `with_stmt`'s first child is the `with` leaf and the loop condition `current_node.prev_sibling is not None` terminates before inserting it. The header-recovery helper only returns header leaves when a SEMI is present, so the `with` keyword is never recovered.",
+                  "verification": "Instrument `_generate_ignored_nodes_from_fmt_skip` to log `ignored_nodes` for the reproduction input in preview mode and confirm `with` is absent; then confirm `_should_keep_compound_statement_inline` returns False for the single-statement body."
+                },
+                {
+                  "reasoning": "The previous correction prepended header leaves unconditionally when `_find_compound_statement_context` returned a body node, but the backward traversal had already inserted some header leaves (e.g. `open`, `as`, `f`, `:`) into `ignored_nodes`. Prepending the full header again duplicated those leaves, producing `with open(...) as f: open(...) as f: ...`. The regression failures on `fmtskip6`/`fmtskip10` show the same duplication pattern (`if True:if True:`, `def foo():def foo():`), confirming double-inclusion rather than a missing-keyword-only problem.",
+                  "verification": "Compare the `ignored_nodes` list before and after the previous patch for `fmtskip6`; the duplicated `if True:` prefix in the output confirms header leaves were present twice."
+                }
+              ],
+              "evidence": [
+                "Observed syntax tree shows `with_stmt` with children `NAME: with`, `asexpr_test`, `COLON`, `simple_stmt`; the `with` keyword is a direct child of `with_stmt`.",
+                "Observed ignored nodes list omits the `with` keyword while including the rest of the header and the body.",
+                "Previous attempt's after-execution output: `with open(\"file.txt\") as f: open(\"file.txt\") as f:    content = f.read() # fmt: skip` — header duplicated, not merely missing.",
+                "Regression output for `fmtskip6`: `if True:if True:                pass  # fmt: skip` — same duplication pattern.",
+                "Regression output for `fmtskip10`: `def foo():def foo(): return \"mock\"  # fmt: skip` — same duplication pattern.",
+                "`_should_keep_compound_statement_inline` returns True only when a SEMI is present in the body, so single-statement one-line compounds are excluded from header recovery."
+              ],
+              "knowledge_references": [
+                "MF-001",
+                "MF-005"
+              ],
+              "proposed_tests": [
+                {
+                  "expected_behavior": "Formatting the one-line `with ... # fmt: skip` in preview mode preserves the source exactly and is idempotent.",
+                  "code": "import black\n\ndef test_fmt_skip_one_line_with_preview():\n    src = 'with open(\"file.txt\") as f:    content = f.read() # fmt: skip\\n'\n    mode = black.Mode(preview=True)\n    out = black.format_str(src, mode=mode)\n    assert out == src\n    assert black.format_str(out, mode=mode) == out\n"
+                },
+                {
+                  "expected_behavior": "Existing semicolon-separated one-liner cases (`fmtskip6`, `fmtskip10`) continue to round-trip without duplication.",
+                  "code": "import black\n\ndef test_fmt_skip_one_liner_semicolon_preview():\n    src = 'if True: print(\"a\"); print(\"b\")  # fmt: skip\\n'\n    mode = black.Mode(preview=True)\n    out = black.format_str(src, mode=mode)\n    assert out == src\n"
+                }
+              ],
+              "suggested_correction": "In the preview branch, when `_find_compound_statement_context` returns a body node, compute the header leaves from the compound statement and prepend only those header leaves that are not already present in `ignored_nodes` (deduplicate by identity), and extend the header-recovery condition to cover single-statement one-line compounds (not only semicolon-separated ones). This avoids the duplication observed in the previous attempt while ensuring the `with` keyword is included.",
+              "uncertainties": [
+                "Whether the backward traversal already inserts the `with` leaf in some inputs (e.g. when the `with` is not the first token of the file) — deduplication by identity should handle both cases, but this needs verification.",
+                "Whether `_find_compound_statement_context` returns the `simple_stmt` (Case 2) or the `suite` (Case 1) for the reproduction input; the correction must handle both.",
+                "Whether relaxing `_should_keep_compound_statement_inline` would affect other compound statements (e.g. `for`, `while`) in ways not covered by the supplied tests."
+              ],
+              "original_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes",
+              "replacement_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if not header_nodes:\n                    # Single-statement one-line compound (e.g. `with ...: body`).\n                    # The backward traversal above can drop the leading keyword\n                    # (such as `with`), so recover the full header explicitly.\n                    compound_stmt = body_node.parent\n                    if (\n                        compound_stmt is not None\n                        and compound_stmt.type in _COMPOUND_STATEMENTS\n                    ):\n                        header_nodes = []\n                        for child in compound_stmt.children:\n                            if child is body_node:\n                                break\n                            if isinstance(child, Leaf):\n                                if child.type not in (token.NEWLINE, token.INDENT):\n                                    header_nodes.append(child)\n                            else:\n                                header_nodes.extend(child.leaves())\n                if header_nodes:\n                    # Avoid duplicating header leaves already collected by the\n                    # backward traversal above.\n                    existing = {id(node) for node in ignored_nodes}\n                    header_nodes = [\n                        node for node in header_nodes if id(node) not in existing\n                    ]\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes"
+            },
+            "usage": {
+              "prompt_tokens": 10280,
+              "completion_tokens": 1911,
+              "total_tokens": 12191,
+              "prompt_tokens_details": {
+                "cached_tokens": 768
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "credits_charged": 538,
+              "credits_charged_decimal": "538.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63"
+            },
+            "duration_seconds": 8.529,
+            "request_id": "chatcmpl-01a23e39-7671-7390-b598-39bb932148cc",
+            "execution_metadata": {
+              "id": "01a23e39-7671-7390-b598-39bb932148cc",
+              "credits_debited": 538,
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "credits_debited_decimal": "538.000000",
+              "usage": {
+                "input_tokens": 10280,
+                "output_tokens": 1911,
+                "credits_charged": 538,
+                "rate_book_version": "2026-11-29-production-bootstrap-v63",
+                "credits_charged_decimal": "538.000000"
+              },
+              "execution_identity_sha256": "bff40adc8cb111559b4f219eb9021bb4be1f0142b1c67a1969bc95a47cc9ea30",
+              "execution_binding_sha256": "789298662161eb21627ce8fbe5b9d1ccef3aef6952fda83bc9d85137471167b4",
+              "served_by": "remote",
+              "upstream": "sie-relay"
+            },
+            "status": "pending_validation"
+          },
+          "status": "pending_validation"
+        },
+        "correction": "In the preview branch, when `_find_compound_statement_context` returns a body node, compute the header leaves from the compound statement and prepend only those header leaves that are not already present in `ignored_nodes` (deduplicate by identity), and extend the header-recovery condition to cover single-statement one-line compounds (not only semicolon-separated ones). This avoids the duplication observed in the previous attempt while ensuring the `with` keyword is included.",
+        "proposal": {
+          "target_file": "src/black/comments.py",
+          "original_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes",
+          "replacement_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if not header_nodes:\n                    # Single-statement one-line compound (e.g. `with ...: body`).\n                    # The backward traversal above can drop the leading keyword\n                    # (such as `with`), so recover the full header explicitly.\n                    compound_stmt = body_node.parent\n                    if (\n                        compound_stmt is not None\n                        and compound_stmt.type in _COMPOUND_STATEMENTS\n                    ):\n                        header_nodes = []\n                        for child in compound_stmt.children:\n                            if child is body_node:\n                                break\n                            if isinstance(child, Leaf):\n                                if child.type not in (token.NEWLINE, token.INDENT):\n                                    header_nodes.append(child)\n                            else:\n                                header_nodes.extend(child.leaves())\n                if header_nodes:\n                    # Avoid duplicating header leaves already collected by the\n                    # backward traversal above.\n                    existing = {id(node) for node in ignored_nodes}\n                    header_nodes = [\n                        node for node in header_nodes if id(node) not in existing\n                    ]\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes"
+        },
+        "correction_patch": "diff --git a/src/black/comments.py b/src/black/comments.py\n--- a/src/black/comments.py\n+++ b/src/black/comments.py\n@@ -659,7 +659,31 @@\n             body_node = _find_compound_statement_context(parent)\r\n             if body_node is not None:\r\n                 header_nodes = _get_compound_statement_header(body_node, parent)\r\n+                if not header_nodes:\r\n+                    # Single-statement one-line compound (e.g. `with ...: body`).\r\n+                    # The backward traversal above can drop the leading keyword\r\n+                    # (such as `with`), so recover the full header explicitly.\r\n+                    compound_stmt = body_node.parent\r\n+                    if (\r\n+                        compound_stmt is not None\r\n+                        and compound_stmt.type in _COMPOUND_STATEMENTS\r\n+                    ):\r\n+                        header_nodes = []\r\n+                        for child in compound_stmt.children:\r\n+                            if child is body_node:\r\n+                                break\r\n+                            if isinstance(child, Leaf):\r\n+                                if child.type not in (token.NEWLINE, token.INDENT):\r\n+                                    header_nodes.append(child)\r\n+                            else:\r\n+                                header_nodes.extend(child.leaves())\r\n                 if header_nodes:\r\n+                    # Avoid duplicating header leaves already collected by the\r\n+                    # backward traversal above.\r\n+                    existing = {id(node) for node in ignored_nodes}\r\n+                    header_nodes = [\r\n+                        node for node in header_nodes if id(node) not in existing\r\n+                    ]\r\n                     ignored_nodes = header_nodes + ignored_nodes\r\n \r\n         yield from ignored_nodes\r\n",
+        "proposal_validation": {
+          "valid": true,
+          "correction_patch": "diff --git a/src/black/comments.py b/src/black/comments.py\n--- a/src/black/comments.py\n+++ b/src/black/comments.py\n@@ -659,7 +659,31 @@\n             body_node = _find_compound_statement_context(parent)\r\n             if body_node is not None:\r\n                 header_nodes = _get_compound_statement_header(body_node, parent)\r\n+                if not header_nodes:\r\n+                    # Single-statement one-line compound (e.g. `with ...: body`).\r\n+                    # The backward traversal above can drop the leading keyword\r\n+                    # (such as `with`), so recover the full header explicitly.\r\n+                    compound_stmt = body_node.parent\r\n+                    if (\r\n+                        compound_stmt is not None\r\n+                        and compound_stmt.type in _COMPOUND_STATEMENTS\r\n+                    ):\r\n+                        header_nodes = []\r\n+                        for child in compound_stmt.children:\r\n+                            if child is body_node:\r\n+                                break\r\n+                            if isinstance(child, Leaf):\r\n+                                if child.type not in (token.NEWLINE, token.INDENT):\r\n+                                    header_nodes.append(child)\r\n+                            else:\r\n+                                header_nodes.extend(child.leaves())\r\n                 if header_nodes:\r\n+                    # Avoid duplicating header leaves already collected by the\r\n+                    # backward traversal above.\r\n+                    existing = {id(node) for node in ignored_nodes}\r\n+                    header_nodes = [\r\n+                        node for node in header_nodes if id(node) not in existing\r\n+                    ]\r\n                     ignored_nodes = header_nodes + ignored_nodes\r\n \r\n         yield from ignored_nodes\r\n",
+          "patch_sha256": "c2c4b0bda27a1c598b3966e0c5bd12b7e7a1adf2133df41dbdc8db85bd2aafa3"
+        },
+        "human_approved": true,
+        "execution": {
+          "status": "completed",
+          "patch_file": "MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch",
+          "patch_sha256": "c2c4b0bda27a1c598b3966e0c5bd12b7e7a1adf2133df41dbdc8db85bd2aafa3",
+          "after": "passed",
+          "regression": "passed",
+          "evidence_references": [
+            "MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:24:57.815335+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:24:58.336393+00:00"
+          ],
+          "baseline_restored": false,
+          "corrected_source_sha256": "ba5085feef1c3d8c3f83d66975703ec25b68ce1f2f9940e4d8e29734148733b8",
+          "after_execution": {
+            "operation_id": "after",
+            "timestamp": "2026-12-03T23:24:57.815335+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 0,
+            "stdout": "PASS: Protected source preserved.\nPASS: Formatting is idempotent.\n",
+            "stderr": "",
+            "duration_seconds": 0.52
+          },
+          "regression_execution": {
+            "operation_id": "regression",
+            "timestamp": "2026-12-03T23:24:58.336393+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 0,
+            "stdout": "........................................................................ [ 36%]\n........................................................................ [ 73%]\n.....................................................                    [100%]\n197 passed in 81.31s (0:01:21)\n",
+            "stderr": "",
+            "duration_seconds": 82.033
+          }
+        },
+        "validation": {
+          "status": "validated",
+          "results": {
+            "before": "failed",
+            "after": "passed",
+            "regression": "passed"
+          },
+          "evidence_references": [
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:24:41.442622+00:00",
+            "MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:24:57.815335+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:24:58.336393+00:00"
+          ],
+          "human_approved": true,
+          "reasons": [
+            "Reviewed execution evidence meets validation criteria."
+          ],
+          "validation_method": "manual_review"
+        }
+      }
+    ],
+    "feedback": [
+      {
+        "attempt": 1,
+        "previous_correction": "In the preview branch of `_generate_ignored_nodes_from_fmt_skip`, after computing `ignored_nodes`, ensure the compound-statement header (including the leading keyword such as `with`) is included when the body is a single simple statement on the same line. The simplest fix is to relax `_should_keep_compound_statement_inline` so that a one-line compound statement with a single simple-statement body (no semicolon) also qualifies, OR to explicitly prepend the compound statement's header leaves when `_find_compound_statement_context` returns a body node. The proposed replacement below extends the header-recovery path to also cover the single-statement case by prepending the header leaves whenever a compound-statement context is found and the header is not already present.",
+        "execution": {
+          "status": "completed",
+          "patch_file": "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+          "patch_sha256": "371bf4c0b2eb45448e0b417232638e12c4ce1be7e8a552076923eff3d8431635",
+          "after": "failed",
+          "regression": "failed",
+          "evidence_references": [
+            "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:23:15.352530+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:23:15.964956+00:00"
+          ],
+          "baseline_restored": true,
+          "corrected_source_sha256": "096e4ce1f1999c4004a285335cd7a70511adcf76094474fd59a93ed8eeaf965b",
+          "after_execution": {
+            "operation_id": "after",
+            "timestamp": "2026-12-03T23:23:15.352530+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 1,
+            "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:45: with open(\"file.txt\") as f: open(\"file.txt\") as f:    content = f.read() # fmt: skip\n",
+            "stderr": "",
+            "duration_seconds": 0.611
+          },
+          "regression_execution": {
+            "operation_id": "regression",
+            "timestamp": "2026-12-03T23:23:15.964956+00:00",
+            "human_approved": true,
+            "status": "completed",
+            "exit_code": 1,
+            "stdout": "...................................................F.....F.............. [ 36%]\n........................................................................ [ 73%]\n.....................................................                    [100%]\n================================== FAILURES ===================================\n________________________ test_simple_format[fmtskip10] ________________________\n\nfilename = 'fmtskip10'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\ntests\\util.py:109: in assert_format\n    _assert_format_inner(\ntests\\util.py:171: in _assert_format_inner\n    actual = black.format_str(source, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1221: in format_str\n    return _format_str_once(dst_contents, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1233: in _format_str_once\n    src_node = lib2to3_parse(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc_txt = 'def foo():def foo(): return \"mock\"  # fmt: skip\\nif True:if True: print(\"yay\")  # fmt: skip\\nfor i in range(10):for i...for c in \"A very long string that would normally generate some kind of collapse, since it is this long\"] # fmt: skip\\n'\ntarget_versions = set()\n\n    def lib2to3_parse(\n        src_txt: str, target_versions: Collection[TargetVersion] = ()\n    ) -> Node:\n        \"\"\"Given a string with source, return the lib2to3 Node.\"\"\"\n        if not src_txt.endswith(\"\\n\"):\n            src_txt += \"\\n\"\n    \n        grammars = get_grammars(set(target_versions))\n        if target_versions:\n            max_tv = max(target_versions, key=lambda tv: tv.value)\n            tv_str = f\" for target version {max_tv.pretty()}\"\n        else:\n            tv_str = \"\"\n    \n        errors = {}\n        for grammar in grammars:\n            drv = driver.Driver(grammar)\n            try:\n                result = drv.parse_string(src_txt, False)\n                break\n    \n            except ParseError as pe:\n                lineno, column = pe.context[1]\n                lines = src_txt.splitlines()\n                try:\n                    faulty_line = lines[lineno - 1]\n                except IndexError:\n                    faulty_line = \"<line number missing in source>\"\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {faulty_line}\"\n                )\n    \n            except TokenError as te:\n                # In edge cases these are raised; and typically don't have a \"faulty_line\".\n                lineno, column = te.args[1]\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {te.args[0]}\"\n                )\n    \n        else:\n            # Choose the latest version when raising the actual parsing error.\n            assert len(errors) >= 1\n            exc = errors[max(errors)]\n>           raise exc from None\nE           black.parsing.InvalidInput: Cannot parse: 1:10: def foo():def foo(): return \"mock\"  # fmt: skip\n\nsrc\\black\\parsing.py:98: InvalidInput\n________________________ test_simple_format[fmtskip6] _________________________\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n>           _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n\ntests\\util.py:120: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\util.py:182: in _assert_format_inner\n    black.assert_equivalent(source, actual)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\ndst = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:if True:                pass  # fmt: skip\\n'\n\n    def assert_equivalent(src: str, dst: str) -> None:\n        \"\"\"Raise AssertionError if `src` and `dst` aren't equivalent.\"\"\"\n        try:\n            src_ast = parse_ast(src)\n        except Exception as exc:\n            raise ASTSafetyError(\n                \"cannot use --safe with this file; failed to parse source file AST: \"\n                f\"{exc}\\n\"\n                \"This could be caused by running Black with an older Python version \"\n                \"that does not support new syntax used in your source file.\"\n            ) from exc\n    \n        try:\n            dst_ast = parse_ast(dst)\n        except Exception as exc:\n            log = dump_to_file(\"\".join(traceback.format_tb(exc.__traceback__)), dst)\n>           raise ASTSafetyError(\n                f\"INTERNAL ERROR: {_black_info()} produced invalid code: {exc}. \"\n                \"Please report a bug on https://github.com/psf/black/issues.  \"\n                f\"This invalid output might be helpful: {log}\"\n            ) from None\nE           black.parsing.ASTSafetyError: INTERNAL ERROR: Black 25.11.1.dev7+g300d1d8f8 on Python (CPython) 3.12.16 produced invalid code: invalid syntax (<unknown>, line 4). Please report a bug on https://github.com/psf/black/issues.  This invalid output might be helpful: \nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\__init__.py\", line 1595, in assert_equivalent\nE               dst_ast = parse_ast(dst)\nE                         ^^^^^^^^^^^^^^\nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\parsing.py\", line 156, in parse_ast\nE               raise SyntaxError(first_error)\nE           \nE           class A:\nE               def f(self):\nE                   for line in range(10):\nE                       if True:if True:                pass  # fmt: skip\n\nsrc\\black\\__init__.py:1598: ASTSafetyError\n\nThe above exception was the direct cause of the following exception:\n\nfilename = 'fmtskip6'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n            _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n        except Exception as e:\n            text = (\n                \"unstable\"\n                if mode.unstable\n                else \"non-preview\" if mode.preview else \"preview\"\n            )\n>           raise FormatFailure(\n                f\"Black crashed formatting this case in {text} mode.\"\n            ) from e\nE           tests.util.FormatFailure: Black crashed formatting this case in preview mode.\n\ntests\\util.py:134: FormatFailure\n=========================== short test summary info ===========================\nFAILED tests/test_format.py::test_simple_format[fmtskip10] - black.parsing.In...\nFAILED tests/test_format.py::test_simple_format[fmtskip6] - tests.util.Format...\n2 failed, 195 passed in 83.75s (0:01:23)\n",
+            "stderr": "",
+            "duration_seconds": 84.949
+          }
+        },
+        "validation": {
+          "status": "rejected",
+          "results": {
+            "before": "failed",
+            "after": "failed",
+            "regression": "failed"
+          },
+          "evidence_references": [
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:22:57.480736+00:00",
+            "MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:23:15.352530+00:00",
+            "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:23:15.964956+00:00"
+          ],
+          "human_approved": false,
+          "reasons": [
+            "Proposed correction failed.",
+            "Regression tests failed."
+          ],
+          "validation_method": "manual_review"
+        },
+        "previous_proposal": {
+          "target_file": "src/black/comments.py",
+          "original_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes",
+          "replacement_code": "        # Special handling for compound statements with semicolon-separated bodies\n        if Preview.fix_fmt_skip_in_one_liners in mode and isinstance(parent, Node):\n            body_node = _find_compound_statement_context(parent)\n            if body_node is not None:\n                header_nodes = _get_compound_statement_header(body_node, parent)\n                if not header_nodes:\n                    # Single-statement one-line compound (e.g. `with ...: body`).\n                    # The backward traversal above can drop the leading keyword\n                    # (such as `with`), so recover the full header explicitly.\n                    compound_stmt = body_node.parent\n                    if (\n                        compound_stmt is not None\n                        and compound_stmt.type in _COMPOUND_STATEMENTS\n                    ):\n                        header_nodes = []\n                        for child in compound_stmt.children:\n                            if child is body_node:\n                                break\n                            if isinstance(child, Leaf):\n                                if child.type not in (token.NEWLINE, token.INDENT):\n                                    header_nodes.append(child)\n                            else:\n                                header_nodes.extend(child.leaves())\n                if header_nodes:\n                    ignored_nodes = header_nodes + ignored_nodes\n\n        yield from ignored_nodes"
+        },
+        "previous_patch": "diff --git a/src/black/comments.py b/src/black/comments.py\n--- a/src/black/comments.py\n+++ b/src/black/comments.py\n@@ -659,6 +659,24 @@\n             body_node = _find_compound_statement_context(parent)\r\n             if body_node is not None:\r\n                 header_nodes = _get_compound_statement_header(body_node, parent)\r\n+                if not header_nodes:\r\n+                    # Single-statement one-line compound (e.g. `with ...: body`).\r\n+                    # The backward traversal above can drop the leading keyword\r\n+                    # (such as `with`), so recover the full header explicitly.\r\n+                    compound_stmt = body_node.parent\r\n+                    if (\r\n+                        compound_stmt is not None\r\n+                        and compound_stmt.type in _COMPOUND_STATEMENTS\r\n+                    ):\r\n+                        header_nodes = []\r\n+                        for child in compound_stmt.children:\r\n+                            if child is body_node:\r\n+                                break\r\n+                            if isinstance(child, Leaf):\r\n+                                if child.type not in (token.NEWLINE, token.INDENT):\r\n+                                    header_nodes.append(child)\r\n+                            else:\r\n+                                header_nodes.extend(child.leaves())\r\n                 if header_nodes:\r\n                     ignored_nodes = header_nodes + ignored_nodes\r\n \r\n"
+      }
+    ],
+    "learning": {
+      "status": "pending_review",
+      "case_id": "MF-002",
+      "related_case": "MF-001",
+      "related_case_referenced": true,
+      "knowledge_references": [
+        "MF-001",
+        "MF-005"
+      ],
+      "reason": "Knowledge transfer requires human review before permanent registration."
+    }
+  },
+  "execution_evidence": [
+    {
+      "operation_id": "before",
+      "timestamp": "2026-12-03T23:22:57.480736+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 1,
+      "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:4: with\n",
+      "stderr": "",
+      "duration_seconds": 0.649
+    },
+    {
+      "operation_id": "after",
+      "timestamp": "2026-12-03T23:23:15.352530+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 1,
+      "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:45: with open(\"file.txt\") as f: open(\"file.txt\") as f:    content = f.read() # fmt: skip\n",
+      "stderr": "",
+      "duration_seconds": 0.611
+    },
+    {
+      "operation_id": "regression",
+      "timestamp": "2026-12-03T23:23:15.964956+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 1,
+      "stdout": "...................................................F.....F.............. [ 36%]\n........................................................................ [ 73%]\n.....................................................                    [100%]\n================================== FAILURES ===================================\n________________________ test_simple_format[fmtskip10] ________________________\n\nfilename = 'fmtskip10'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\ntests\\util.py:109: in assert_format\n    _assert_format_inner(\ntests\\util.py:171: in _assert_format_inner\n    actual = black.format_str(source, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1221: in format_str\n    return _format_str_once(dst_contents, mode=mode, lines=lines)\nsrc\\black\\__init__.py:1233: in _format_str_once\n    src_node = lib2to3_parse(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc_txt = 'def foo():def foo(): return \"mock\"  # fmt: skip\\nif True:if True: print(\"yay\")  # fmt: skip\\nfor i in range(10):for i...for c in \"A very long string that would normally generate some kind of collapse, since it is this long\"] # fmt: skip\\n'\ntarget_versions = set()\n\n    def lib2to3_parse(\n        src_txt: str, target_versions: Collection[TargetVersion] = ()\n    ) -> Node:\n        \"\"\"Given a string with source, return the lib2to3 Node.\"\"\"\n        if not src_txt.endswith(\"\\n\"):\n            src_txt += \"\\n\"\n    \n        grammars = get_grammars(set(target_versions))\n        if target_versions:\n            max_tv = max(target_versions, key=lambda tv: tv.value)\n            tv_str = f\" for target version {max_tv.pretty()}\"\n        else:\n            tv_str = \"\"\n    \n        errors = {}\n        for grammar in grammars:\n            drv = driver.Driver(grammar)\n            try:\n                result = drv.parse_string(src_txt, False)\n                break\n    \n            except ParseError as pe:\n                lineno, column = pe.context[1]\n                lines = src_txt.splitlines()\n                try:\n                    faulty_line = lines[lineno - 1]\n                except IndexError:\n                    faulty_line = \"<line number missing in source>\"\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {faulty_line}\"\n                )\n    \n            except TokenError as te:\n                # In edge cases these are raised; and typically don't have a \"faulty_line\".\n                lineno, column = te.args[1]\n                errors[grammar.version] = InvalidInput(\n                    f\"Cannot parse{tv_str}: {lineno}:{column}: {te.args[0]}\"\n                )\n    \n        else:\n            # Choose the latest version when raising the actual parsing error.\n            assert len(errors) >= 1\n            exc = errors[max(errors)]\n>           raise exc from None\nE           black.parsing.InvalidInput: Cannot parse: 1:10: def foo():def foo(): return \"mock\"  # fmt: skip\n\nsrc\\black\\parsing.py:98: InvalidInput\n________________________ test_simple_format[fmtskip6] _________________________\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n>           _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n\ntests\\util.py:120: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\util.py:182: in _assert_format_inner\n    black.assert_equivalent(source, actual)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsrc = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\ndst = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:if True:                pass  # fmt: skip\\n'\n\n    def assert_equivalent(src: str, dst: str) -> None:\n        \"\"\"Raise AssertionError if `src` and `dst` aren't equivalent.\"\"\"\n        try:\n            src_ast = parse_ast(src)\n        except Exception as exc:\n            raise ASTSafetyError(\n                \"cannot use --safe with this file; failed to parse source file AST: \"\n                f\"{exc}\\n\"\n                \"This could be caused by running Black with an older Python version \"\n                \"that does not support new syntax used in your source file.\"\n            ) from exc\n    \n        try:\n            dst_ast = parse_ast(dst)\n        except Exception as exc:\n            log = dump_to_file(\"\".join(traceback.format_tb(exc.__traceback__)), dst)\n>           raise ASTSafetyError(\n                f\"INTERNAL ERROR: {_black_info()} produced invalid code: {exc}. \"\n                \"Please report a bug on https://github.com/psf/black/issues.  \"\n                f\"This invalid output might be helpful: {log}\"\n            ) from None\nE           black.parsing.ASTSafetyError: INTERNAL ERROR: Black 25.11.1.dev7+g300d1d8f8 on Python (CPython) 3.12.16 produced invalid code: invalid syntax (<unknown>, line 4). Please report a bug on https://github.com/psf/black/issues.  This invalid output might be helpful: \nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\__init__.py\", line 1595, in assert_equivalent\nE               dst_ast = parse_ast(dst)\nE                         ^^^^^^^^^^^^^^\nE             File \"F:\\mindforge-research\\black-candidate-002\\src\\black\\parsing.py\", line 156, in parse_ast\nE               raise SyntaxError(first_error)\nE           \nE           class A:\nE               def f(self):\nE                   for line in range(10):\nE                       if True:if True:                pass  # fmt: skip\n\nsrc\\black\\__init__.py:1598: ASTSafetyError\n\nThe above exception was the direct cause of the following exception:\n\nfilename = 'fmtskip6'\n\n    @pytest.mark.filterwarnings(\"ignore:invalid escape sequence.*:DeprecationWarning\")\n    @pytest.mark.parametrize(\"filename\", all_data_cases(\"cases\"))\n    def test_simple_format(filename: str) -> None:\n>       check_file(\"cases\", filename)\n\ntests\\test_format.py:54: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\ntests\\test_format.py:27: in check_file\n    assert_format(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsource = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nexpected = 'class A:\\n    def f(self):\\n        for line in range(10):\\n            if True:\\n                pass  # fmt: skip\\n'\nmode = Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=False, unstable=False, enabled_features=set())\n\n    def assert_format(\n        source: str,\n        expected: str,\n        mode: black.Mode = DEFAULT_MODE,\n        *,\n        fast: bool = False,\n        minimum_version: tuple[int, int] | None = None,\n        lines: Collection[tuple[int, int]] = (),\n        no_preview_line_length_1: bool = False,\n    ) -> None:\n        \"\"\"Convenience function to check that Black formats as expected.\n    \n        You can pass @minimum_version if you're passing code with newer syntax to guard\n        safety guards so they don't just crash with a SyntaxError. Please note this is\n        separate from TargetVerson Mode configuration.\n        \"\"\"\n        _assert_format_inner(\n            source, expected, mode, fast=fast, minimum_version=minimum_version, lines=lines\n        )\n    \n        # For both preview and non-preview tests, ensure that Black doesn't crash on\n        # this code, but don't pass \"expected\" because the precise output may differ.\n        try:\n            if mode.unstable:\n                new_mode = replace(mode, unstable=False, preview=False)\n            else:\n                new_mode = replace(mode, preview=not mode.preview)\n            _assert_format_inner(\n                source,\n                None,\n                new_mode,\n                fast=fast,\n                minimum_version=minimum_version,\n                lines=lines,\n            )\n        except Exception as e:\n            text = (\n                \"unstable\"\n                if mode.unstable\n                else \"non-preview\" if mode.preview else \"preview\"\n            )\n>           raise FormatFailure(\n                f\"Black crashed formatting this case in {text} mode.\"\n            ) from e\nE           tests.util.FormatFailure: Black crashed formatting this case in preview mode.\n\ntests\\util.py:134: FormatFailure\n=========================== short test summary info ===========================\nFAILED tests/test_format.py::test_simple_format[fmtskip10] - black.parsing.In...\nFAILED tests/test_format.py::test_simple_format[fmtskip6] - tests.util.Format...\n2 failed, 195 passed in 83.75s (0:01:23)\n",
+      "stderr": "",
+      "duration_seconds": 84.949
+    },
+    {
+      "operation_id": "before",
+      "timestamp": "2026-12-03T23:24:41.442622+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 1,
+      "stdout": "FAIL: Black raised InvalidInput: Cannot parse: 1:4: with\n",
+      "stderr": "",
+      "duration_seconds": 0.528
+    },
+    {
+      "operation_id": "after",
+      "timestamp": "2026-12-03T23:24:57.815335+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "PASS: Protected source preserved.\nPASS: Formatting is idempotent.\n",
+      "stderr": "",
+      "duration_seconds": 0.52
+    },
+    {
+      "operation_id": "regression",
+      "timestamp": "2026-12-03T23:24:58.336393+00:00",
+      "human_approved": true,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 36%]\n........................................................................ [ 73%]\n.....................................................                    [100%]\n197 passed in 81.31s (0:01:21)\n",
+      "stderr": "",
+      "duration_seconds": 82.033
+    }
+  ],
+  "git_audit": [
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.029015+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.103968+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.219897+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.288854+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.420772+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:22:57.479737+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:08.419657+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:08.474623+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--numstat",
+        "F:\\mindforge-research\\evidence\\executions\\tmpzzw2arii.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "18\t0\tsrc/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:08.557708+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--check",
+        "F:\\mindforge-research\\evidence\\executions\\tmpzzw2arii.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:08.618668+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:14.987621+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:15.043588+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--numstat",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "18\t0\tsrc/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:15.126578+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--check",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:15.186542+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_371bf4c0b2eb4544.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:15.251356+00:00"
+    },
+    {
+      "arguments": [
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "stdout": "src/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:23:15.337540+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:40.978485+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": " M src/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:41.065433+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:41.185552+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:41.241517+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:41.385659+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:41.441625+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:50.761573+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:50.819538+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--numstat",
+        "F:\\mindforge-research\\evidence\\executions\\tmppqe0d7f8.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "24\t0\tsrc/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:50.890290+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--check",
+        "F:\\mindforge-research\\evidence\\executions\\tmppqe0d7f8.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:50.950253+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.439635+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.515587+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--numstat",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "24\t0\tsrc/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.600535+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "--check",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.661498+00:00"
+    },
+    {
+      "arguments": [
+        "apply",
+        "F:\\mindforge-research\\evidence\\executions\\MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.727962+00:00"
+    },
+    {
+      "arguments": [
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "stdout": "src/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:24:57.802343+00:00"
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "300d1d8f82a463f5e67971df5950f7643b22b8a3\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:26:20.436324+00:00"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": " M src/black/comments.py\n",
+      "stderr": "",
+      "timestamp": "2026-12-03T23:26:20.524261+00:00"
+    }
+  ],
+  "limitations": [
+    "Related case MF-001 already present in memory.",
+    "Human-supervised correction.",
+    "No process-level sandbox.",
+    "Causal benefit of knowledge transfer not established.",
+    "Full Black test suite not executed."
+  ]
+}

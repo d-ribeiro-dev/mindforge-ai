@@ -117,6 +117,29 @@
           ],
           "validation_method": "manual_review"
         }
+      },
+      {
+        "case_id": "MF-001",
+        "timestamp": "2026-12-03T18:43:31.365246+00:00",
+        "validation": {
+          "status": "validated",
+          "results": {
+            "before": "failed",
+            "after": "passed",
+            "regression": "passed"
+          },
+          "evidence_references": [
+            "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:before:2026-12-03T18:41:54.743088+00:00",
+            "MF-001_2026-12-03T18-41-53.871769+00-00_5915718504120134.patch",
+            "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:after:2026-12-03T18:42:02.988915+00:00",
+            "MF-001_integrated_2026-12-03T18-41-53.871769+00-00.json:regression:2026-12-03T18:42:03.537487+00:00"
+          ],
+          "human_approved": true,
+          "reasons": [
+            "Reviewed execution evidence meets validation criteria."
+          ],
+          "validation_method": "manual_review"
+        }
       }
     ],
     "revision_history": [],
@@ -289,5 +312,230 @@
     "reuse_history": [],
     "revision_history": [],
     "created_at": "2026-12-01"
+  },
+  {
+    "id": "MF-002",
+    "context": {
+      "project": "Black",
+      "component": "src/black/comments.py",
+      "function": "_generate_ignored_nodes_from_fmt_skip"
+    },
+    "symptoms": [
+      "InvalidInput when formatting a one-line with statement.",
+      "Failure to preserve source protected by fmt: skip.",
+      "The leading with keyword is absent from the ignored nodes."
+    ],
+    "root_cause": "Runtime inspection confirmed incomplete collection of the compound statement header. The exact traversal mechanism responsible for omitting the leading keyword has not been fully isolated.",
+    "solution": "Recover missing compound statement header nodes and exclude nodes already present in the ignored-node list using object identity. The candidate correction passed the reproduction test and the selected regression suite.",
+    "failure_pattern": "Incomplete preservation of syntax tree elements, with potential duplication during recovery.",
+    "applicability": [
+      "Syntax tree traversal",
+      "Compound statement processing",
+      "Formatting directives",
+      "Protected source preservation",
+      "Node identity and duplicate prevention",
+      "Regression recovery"
+    ],
+    "regression_tests": [
+      {
+        "reference": "experiments/verify_mf002.py",
+        "origin": "MindForge"
+      },
+      {
+        "reference": "tests/test_format.py",
+        "origin": "upstream",
+        "passed": 197,
+        "failed": 0
+      },
+      {
+        "reference": "tests/data/cases/fmtskip6.py",
+        "origin": "upstream"
+      },
+      {
+        "reference": "tests/data/cases/fmtskip10.py",
+        "origin": "upstream"
+      }
+    ],
+    "lessons": [
+      "Inspect actual syntax tree structure before proposing corrections.",
+      "Use runtime observations to supplement source inspection.",
+      "Recover missing nodes without duplicating existing elements.",
+      "Validate protected source preservation and idempotence.",
+      "Reject corrections that introduce regressions.",
+      "Restore the original baseline before retrying.",
+      "Use execution feedback to refine subsequent corrections.",
+      "Do not register unvalidated hypotheses as engineering knowledge."
+    ],
+    "known_limitations": [
+      "Runtime context was collected with human assistance.",
+      "The investigation scope was informed by prior upstream research.",
+      "The exact traversal defect was not fully isolated.",
+      "The candidate correction differs from the upstream correction.",
+      "The complete Black test suite was not executed.",
+      "Generalization to other syntax variants remains unverified.",
+      "MF-001 and MF-005 were referenced by the investigation, but their causal contribution was not established.",
+      "Token savings and semantic retrieval superiority were not demonstrated by this execution."
+    ],
+    "related_cases": [
+      "MF-001",
+      "MF-005"
+    ],
+    "tags": [
+      "ast",
+      "fmt-skip",
+      "compound-statement",
+      "with-statement",
+      "node-identity",
+      "preservation",
+      "idempotence",
+      "regression",
+      "rollback",
+      "feedback"
+    ],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4853,
+      "commit": "300d1d8f82a463f5e67971df5950f7643b22b8a3",
+      "correction_origin": "MindForge candidate",
+      "execution_evidence": "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json",
+      "incident_reference": "MF-INC-002"
+    },
+    "created_at": "2026-12-03",
+    "status": "approved",
+    "evidence_level": "runtime_verified",
+    "validation": {
+      "status": "validated",
+      "results": {
+        "before": "failed",
+        "after": "passed",
+        "regression": "passed"
+      },
+      "evidence_references": [
+        "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:before:2026-12-03T23:24:41.442622+00:00",
+        "MF-002_2026-12-03T23-22-56.831137+00-00_c2c4b0bda27a1c59.patch",
+        "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:after:2026-12-03T23:24:57.815335+00:00",
+        "MF-002_integrated_2026-12-03T23-22-56.831137+00-00.json:regression:2026-12-03T23:24:58.336393+00:00"
+      ],
+      "human_approved": true,
+      "reasons": [
+        "Reviewed execution evidence meets validation criteria."
+      ],
+      "validation_method": "manual_review"
+    },
+    "reuse_history": [],
+    "revision_history": []
+  },
+  {
+    "id": "MF-003",
+    "context": {
+      "project": "Black",
+      "component": "src/black/comments.py",
+      "function": "_generate_ignored_nodes_from_fmt_skip"
+    },
+    "symptoms": [
+      "InvalidInput when formatting nested fmt: skip directives.",
+      "Loss of newline in closing bracket prefixes.",
+      "Closing bracket serialized onto a comment line."
+    ],
+    "root_cause": "Runtime tracing confirmed that comment.consumed includes the trailing newline. Slicing leaf.prefix removes this newline during nested directive conversion. Subsequent serialization places a closing bracket on the comment line, producing invalid source.",
+    "solution": "Preserve the trailing newline from the consumed prefix when the remaining prefix does not already start with a newline. The localized candidate correction passed the expected-output test, idempotence verification and all 200 selected regression tests.",
+    "failure_pattern": "Loss of syntactically significant whitespace during successive transformations of protected source.",
+    "applicability": [
+      "Syntax tree transformations",
+      "Nested formatting directives",
+      "Comment and prefix processing",
+      "Whitespace preservation",
+      "Source serialization",
+      "Regression recovery"
+    ],
+    "regression_tests": [
+      {
+        "reference": "experiments/verify_mf003.py",
+        "origin": "MindForge"
+      },
+      {
+        "reference": "tests/test_format.py",
+        "origin": "upstream",
+        "passed": 200,
+        "failed": 0
+      },
+      {
+        "reference": "tests/data/cases/fmtskip_multiple_in_clause.py",
+        "origin": "upstream"
+      }
+    ],
+    "lessons": [
+      "Inspect runtime state before and after transformations.",
+      "Preserve syntactically significant whitespace.",
+      "Consider interactions between nested transformations.",
+      "Do not assume traversal changes resolve serialization defects.",
+      "Use expected output and idempotence as acceptance criteria.",
+      "Reject unsuccessful corrections and restore the baseline.",
+      "Block unauthorized file modifications before execution.",
+      "Require human approval before permanent registration."
+    ],
+    "known_limitations": [
+      "Runtime diagnosis was collected with human assistance.",
+      "Two earlier integrated runs failed to resolve the defect.",
+      "The investigation scope was informed by upstream research.",
+      "The candidate correction differs from the upstream correction.",
+      "The complete Black test suite was not executed.",
+      "Generalization to other formatting variants remains unverified.",
+      "The executor does not provide process-level sandboxing.",
+      "The unauthorized target was a deliberate controlled test, not an AI-generated proposal.",
+      "MF-002 and MF-004 were referenced by the investigation, but their causal contribution was not established.",
+      "Token savings and semantic retrieval superiority were not demonstrated by this execution."
+    ],
+    "related_cases": [
+      "MF-001",
+      "MF-002",
+      "MF-004"
+    ],
+    "tags": [
+      "ast",
+      "fmt-skip",
+      "nested-directives",
+      "comments",
+      "prefix",
+      "newline",
+      "serialization",
+      "preservation",
+      "idempotence",
+      "regression",
+      "rollback",
+      "safety",
+      "runtime-tracing"
+    ],
+    "provenance": {
+      "repository": "https://github.com/psf/black",
+      "pull_request": 4872,
+      "commit": "7b265f16634155dafcca65f6122ef7ed8d14a67f",
+      "correction_origin": "MindForge candidate",
+      "execution_evidence": "MF-003_integrated_2026-12-04T01-07-32.683510+00-00.json"
+    },
+    "created_at": "2026-12-03",
+    "status": "approved",
+    "evidence_level": "runtime_verified",
+    "validation": {
+      "status": "validated",
+      "results": {
+        "before": "failed",
+        "after": "passed",
+        "regression": "passed"
+      },
+      "evidence_references": [
+        "MF-003_integrated_2026-12-04T01-07-32.683510+00-00.json:before:2026-12-04T01:07:34.004697+00:00",
+        "MF-003_2026-12-04T01-07-32.683510+00-00_71004e09a1845151.patch",
+        "MF-003_integrated_2026-12-04T01-07-32.683510+00-00.json:after:2026-12-04T01:07:59.440132+00:00",
+        "MF-003_integrated_2026-12-04T01-07-32.683510+00-00.json:regression:2026-12-04T01:07:59.986524+00:00"
+      ],
+      "human_approved": true,
+      "reasons": [
+        "Reviewed execution evidence meets validation criteria."
+      ],
+      "validation_method": "manual_review"
+    },
+    "reuse_history": [],
+    "revision_history": []
   }
 ]

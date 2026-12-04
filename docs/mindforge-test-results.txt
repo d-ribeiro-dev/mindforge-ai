@@ -75,6 +75,17 @@ test_lexical_ranking (test_retrieval.TestRetrieval.test_lexical_ranking) ... ok
 test_lexical_top_k (test_retrieval.TestRetrieval.test_lexical_top_k) ... ok
 test_memory_loading (test_retrieval.TestRetrieval.test_memory_loading) ... ok
 test_semantic_ranking (test_retrieval.TestRetrieval.test_semantic_ranking) ... ok
+test_already_restored (test_rollback.TestRollback.test_already_restored) ... ok
+test_invalid_original_hash (test_rollback.TestRollback.test_invalid_original_hash) ... ok
+test_replace_failure_preserves_target (test_rollback.TestRollback.test_replace_failure_preserves_target) ... ok
+test_restore_crlf (test_rollback.TestRollback.test_restore_crlf) ... ok
+test_restore_lf (test_rollback.TestRollback.test_restore_lf) ... ok
+test_target_outside_repository (test_rollback.TestRollback.test_target_outside_repository) ... ok
+test_temporary_file_removed (test_rollback.TestRollback.test_temporary_file_removed) ... ok
+test_unauthorized_target (test_rollback.TestRollback.test_unauthorized_target) ... ok
+test_isolated_git_line_ending_configuration (test_rollback_integration.TestRollbackIntegration.test_isolated_git_line_ending_configuration) ... ok
+test_restore_after_failed_correction (test_rollback_integration.TestRollbackIntegration.test_restore_after_failed_correction) ... ok
+test_restore_after_line_ending_conversion (test_rollback_integration.TestRollbackIntegration.test_restore_after_line_ending_conversion) ... ok
 test_correction_failed (test_validator.TestValidator.test_correction_failed) ... ok
 test_invalid_evidence (test_validator.TestValidator.test_invalid_evidence) ... ok
 test_invalid_human_approval (test_validator.TestValidator.test_invalid_human_approval) ... ok
@@ -87,6 +98,6 @@ test_regression_failed (test_validator.TestValidator.test_regression_failed) ...
 test_validated_correction (test_validator.TestValidator.test_validated_correction) ... ok
 
 ----------------------------------------------------------------------
-Ran 87 tests in 1.266s
+Ran 98 tests in 3.843s
 
 OK

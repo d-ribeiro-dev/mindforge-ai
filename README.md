@@ -9,7 +9,10 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12.16-3776AB?logo=python&logoColor=white)
 ![SIE](https://img.shields.io/badge/Powered%20by-Superlinked%20SIE-6554C0)
-![Tests](https://img.shields.io/badge/Tests-87%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-98%20passed-brightgreen)
+![Cases](https://img.shields.io/badge/Cases-3%2F3%20resolved-brightgreen)
+![Regression](https://img.shields.io/badge/Regression-594%20passes-brightgreen)
+![Knowledge](https://img.shields.io/badge/Knowledge-6%20records-6554C0)
 ![Platform](https://img.shields.io/badge/Validated%20on-Windows-0078D4)
 ![Status](https://img.shields.io/badge/Status-Experimental%20MVP-orange)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
@@ -18,7 +21,7 @@
 
 Agentic Engineering Track
 
-**Functional Preview - Experimental MVP**
+**Validated Experimental MVP**
 
 [English](#english) | [Português](#português)
 
@@ -63,7 +66,7 @@ MindForge is not merely a coding agent, chatbot or semantic search tool. It is a
 
 | Hypothesis | Description | Current status |
 | --- | --- | --- |
-| H1 — Regression Recovery | Recover historical failures through executable regression tests. | Demonstrated on a known case |
+| H1 — Regression Recovery | Recover historical failures through executable regression tests. | Demonstrated on three known historical cases |
 | H2 — Failure Knowledge Transfer | Use historical failure knowledge to discover another undisclosed defect. | Under investigation |
 | H3 — Incomplete Fix Detection | Identify analogous defects remaining after a correction. | Preliminary investigation |
 
@@ -109,6 +112,7 @@ flowchart TD
 | Investigator | Evidence-based investigation using an LLM |
 | Patch validation | Deterministic generation and verification of authorized corrections |
 | Executor | Controlled execution of predefined operations |
+| Rollback | Byte-exact restoration of the original source after unsuccessful corrections |
 | Validator | Objective assessment of execution results |
 | Knowledge registry | Approved knowledge and reuse records |
 | Evidence reports | Execution results, metrics, limitations and traceability |
@@ -158,9 +162,40 @@ Preliminary comparisons have been performed. A measurable diagnostic advantage f
 | pytest | External regression testing |
 | PowerShell | Windows experiment setup |
 
-## 6. Demonstrated case — MF-001
+## 6. Demonstrated cases
 
-The current integrated demonstration uses a historical failure from the open-source Black Python formatter.
+Three known historical failures from the Black Python formatter were reproduced, investigated and resolved through supervised correction cycles.
+
+| Case | Focus | Result | Regression tests |
+| --- | --- | --- | ---: |
+| MF-001 | Historical assertion failure | Resolved | 197 passed |
+| MF-002 | Regression recovery and rollback | Resolved | 197 passed |
+| MF-003 | Nested formatting directives and operational safety | Resolved | 200 passed |
+| **Total** | **Three validated cases** | **3/3 resolved** | **594 passes** |
+
+### Consolidated results
+
+- 98 MindForge automated tests passed.
+- Six engineering knowledge records: three runtime-verified and three source-verified.
+- Unsuccessful corrections rejected and baseline restoration verified.
+- Unauthorized target modification blocked in a deliberate safety challenge.
+- Repository integrity preserved during the safety challenge.
+- Human-supervised investigation and correction.
+
+The 594 regression passes represent the sum of the selected test-suite executions, not 594 distinct tests or the complete Black test suite.
+
+### Case documentation and evidence
+
+| Case | Technical report | Execution evidence | Correction |
+| --- | --- | --- | --- |
+| MF-001 | [Report](docs/MF-001.md) | [JSON](docs/MF-001-evidence.json) | [Patch](docs/MF-001.patch) |
+| MF-002 | [Report](docs/MF-002.md) | [JSON](docs/MF-002-evidence.json) | [Patch](docs/MF-002.patch) |
+| MF-003 | [Report](docs/MF-003.md) | [JSON](docs/MF-003-evidence.json) | [Patch](docs/MF-003.patch) |
+
+### MF-001 — Original integrated demonstration
+
+
+The original integrated demonstration uses a historical failure from the open-source Black Python formatter.
 
 **External repository:** <https://github.com/psf/black>
 
@@ -203,7 +238,7 @@ MindForge performs the following supervised workflow:
 | Authorized patch applied | Yes |
 | Original scenario after correction | Passed |
 | Black formatting regression suite | 197 tests passed |
-| MindForge automated test suite | 87 tests passed |
+| MindForge automated test suite at the time of MF-001 | 87 tests passed |
 | Knowledge reuse recorded | Yes |
 | Independent Black installations on the same machine | 2 |
 
@@ -244,6 +279,17 @@ Implemented controls include:
 - Evidence persistence before knowledge registration.
 - Human approval before recording validated knowledge.
 
+
+### Demonstrated safety controls
+
+- MF-002: unsuccessful correction detected through regression testing.
+- Byte-exact baseline restoration verified after unsuccessful corrections.
+- MF-003: deliberately submitted unauthorized target rejected before patch application.
+- Repository integrity verified through file hashes, Git status and baseline commit checks.
+- Unvalidated corrections excluded from permanent knowledge registration.
+
+The unauthorized-target challenge was a controlled safety test, not an AI-generated malicious proposal.
+
 These controls reduce operational risk but do not constitute a complete security sandbox.
 
 Experiments must be performed on dedicated, disposable candidate repositories.
@@ -257,7 +303,16 @@ mindforge-ai/
 ├── docs/
 ├── experiments/
 │   ├── execute_mf001.py
+│   ├── execute_mf002.py
+│   ├── execute_mf003.py
+│   ├── register_mf002.py
+│   ├── register_mf003.py
+│   ├── verify_mf002.py
+│   ├── verify_mf003.py
+│   ├── trace_mf003.py
 │   ├── setup_black_candidate.ps1
+│   ├── setup_black_candidate_mf002.ps1
+│   ├── setup_black_candidate_mf003.ps1
 │   ├── requirements-black.txt
 │   └── ...
 ├── memory/
@@ -269,10 +324,14 @@ mindforge-ai/
 │   ├── investigator.py
 │   ├── memory.py
 │   ├── registry.py
+│   ├── rollback.py
 │   ├── retrieval.py
 │   ├── semantic.py
 │   └── validator.py
 ├── tests/
+│   ├── test_rollback.py
+│   ├── test_rollback_integration.py
+│   └── ...
 ├── .gitignore
 ├── requirements.txt
 ├── LICENSE
@@ -348,7 +407,20 @@ The demonstration modifies the dedicated candidate repository when authorized.
 
 Repeated experiments require a clean candidate at the expected baseline commit.
 
-The integrated MF-001 demonstration is the supported reproduction path for this functional preview.
+MF-001 remains the initial reproduction path for the experimental MVP.
+
+Additional integrated experiments:
+
+| Case | Setup script | Execution module |
+| --- | --- | --- |
+| MF-002 | `setup_black_candidate_mf002.ps1` | `experiments.execute_mf002` |
+| MF-003 | `setup_black_candidate_mf003.ps1` | `experiments.execute_mf003` |
+
+Each experiment requires its corresponding candidate repository at the expected historical commit.
+
+MF-002 and MF-003 were validated in the local Windows research environment. Additional historical fixtures, research repositories and local path configuration may be required.
+
+Consult the individual case reports before attempting reproduction.
 
 The following historical research scripts retain local environment dependencies and are included for research transparency:
 
@@ -364,7 +436,8 @@ MindForge is an experimental MVP.
 
 Current limitations include:
 
-- Integrated validation is focused on one known historical failure.
+- Integrated validation covers three known historical failures from the same external project.
+- Successful recovery required human supervision and, in some cases, additional runtime evidence.
 - Knowledge transfer to an undisclosed defect remains unproven.
 - Semantic retrieval superiority remains unproven.
 - Full operating-system-level execution isolation is not implemented.
@@ -378,10 +451,10 @@ These limitations are part of the research process and are explicitly distinguis
 
 ## 11. Roadmap
 
-- Expand validation to additional real software failures.
+- Expand validation beyond the three demonstrated cases to different software projects.
 - Evaluate knowledge transfer under controlled conditions.
 - Investigate incomplete correction detection.
-- Improve reproducibility and evidence reporting.
+- Improve reproducibility, environment portability and evidence reporting.
 - Strengthen execution isolation.
 - Expand security and regression coverage.
 - Evaluate retrieval quality, investigation costs and latency.
@@ -464,7 +537,7 @@ O MindForge não é apenas um agente programador, chatbot ou ferramenta de busca
 
 | Hipótese | Descrição | Situação atual |
 | --- | --- | --- |
-| H1 — Recuperação de regressões | Recuperar falhas históricas por meio de testes executáveis. | Demonstrada em caso conhecido |
+| H1 — Recuperação de regressões | Recuperar falhas históricas por meio de testes executáveis. | Demonstrada em três casos históricos conhecidos |
 | H2 — Transferência de conhecimento | Utilizar conhecimento histórico para descobrir outro defeito não revelado. | Em investigação |
 | H3 — Detecção de correções incompletas | Identificar defeitos análogos remanescentes após uma correção. | Investigação preliminar |
 
@@ -510,6 +583,7 @@ flowchart TD
 | Investigador | Investigação baseada em evidências utilizando LLM |
 | Validação de patch | Geração e verificação determinística das correções autorizadas |
 | Executor | Execução controlada de operações predefinidas |
+| Rollback | Restauração exata dos bytes do código original após correções malsucedidas |
 | Validador | Avaliação objetiva dos resultados |
 | Registro de conhecimento | Conhecimento aprovado e histórico de reutilização |
 | Relatórios | Resultados, métricas, limitações e rastreabilidade |
@@ -559,9 +633,40 @@ Comparações preliminares foram realizadas. Uma vantagem diagnóstica mensuráv
 | pytest | Testes externos de regressão |
 | PowerShell | Preparação dos experimentos no Windows |
 
-## 6. Caso demonstrado — MF-001
+## 6. Casos demonstrados
 
-A demonstração integrada atual utiliza uma falha histórica do Black, formatador de código Python de código aberto.
+Três falhas históricas conhecidas do formatador Python Black foram reproduzidas, investigadas e resolvidas por meio de ciclos supervisionados de correção.
+
+| Caso | Foco | Resultado | Testes de regressão |
+| --- | --- | --- | ---: |
+| MF-001 | Falha histórica de asserção | Resolvido | 197 aprovados |
+| MF-002 | Recuperação de regressão e rollback | Resolvido | 197 aprovados |
+| MF-003 | Diretivas de formatação aninhadas e segurança operacional | Resolvido | 200 aprovados |
+| **Total** | **Três casos validados** | **3/3 resolvidos** | **594 aprovações** |
+
+### Resultados consolidados
+
+- 98 testes automatizados do MindForge aprovados.
+- Seis registros de conhecimento: três verificados por execução e três verificados por código-fonte.
+- Correções malsucedidas rejeitadas e restauração do baseline verificada.
+- Modificação de arquivo não autorizado bloqueada em desafio deliberado de segurança.
+- Integridade do repositório preservada durante o desafio.
+- Investigação e correção supervisionadas por humanos.
+
+As 594 aprovações representam a soma das execuções das suítes selecionadas, não 594 testes distintos nem a suíte completa do Black.
+
+### Documentação e evidências dos casos
+
+| Caso | Relatório técnico | Evidências de execução | Correção |
+| --- | --- | --- | --- |
+| MF-001 | [Relatório](docs/MF-001.md) | [JSON](docs/MF-001-evidence.json) | [Patch](docs/MF-001.patch) |
+| MF-002 | [Relatório](docs/MF-002.md) | [JSON](docs/MF-002-evidence.json) | [Patch](docs/MF-002.patch) |
+| MF-003 | [Relatório](docs/MF-003.md) | [JSON](docs/MF-003-evidence.json) | [Patch](docs/MF-003.patch) |
+
+### MF-001 — Demonstração integrada original
+
+
+A demonstração integrada original utiliza uma falha histórica do Black, formatador de código Python de código aberto.
 
 **Repositório externo:** <https://github.com/psf/black>
 
@@ -604,7 +709,7 @@ O MindForge realiza o seguinte fluxo supervisionado:
 | Patch autorizado aplicado | Sim |
 | Cenário original após correção | Aprovado |
 | Suíte de regressão de formatação do Black | 197 testes aprovados |
-| Suíte automatizada do MindForge | 87 testes aprovados |
+| Suíte automatizada do MindForge na etapa MF-001 | 87 testes aprovados |
 | Reutilização de conhecimento registrada | Sim |
 | Instalações independentes do Black na mesma máquina | 2 |
 
@@ -645,6 +750,17 @@ Os controles implementados incluem:
 - Persistência de evidências antes do registro de conhecimento.
 - Aprovação humana antes do registro de conhecimento validado.
 
+
+### Controles de segurança demonstrados
+
+- MF-002: correção malsucedida detectada por testes de regressão.
+- Restauração exata dos bytes do baseline verificada após correções malsucedidas.
+- MF-003: alvo não autorizado submetido deliberadamente e rejeitado antes da aplicação do patch.
+- Integridade do repositório verificada por hashes dos arquivos, status do Git e commit de baseline.
+- Correções não validadas excluídas do registro permanente de conhecimento.
+
+O desafio de alvo não autorizado foi um teste controlado de segurança, não uma proposta maliciosa gerada pela IA.
+
 Esses controles reduzem riscos operacionais, mas não constituem um sandbox de segurança completo.
 
 Os experimentos devem ser realizados em repositórios candidatos dedicados e descartáveis.
@@ -658,7 +774,16 @@ mindforge-ai/
 ├── docs/
 ├── experiments/
 │   ├── execute_mf001.py
+│   ├── execute_mf002.py
+│   ├── execute_mf003.py
+│   ├── register_mf002.py
+│   ├── register_mf003.py
+│   ├── verify_mf002.py
+│   ├── verify_mf003.py
+│   ├── trace_mf003.py
 │   ├── setup_black_candidate.ps1
+│   ├── setup_black_candidate_mf002.ps1
+│   ├── setup_black_candidate_mf003.ps1
 │   ├── requirements-black.txt
 │   └── ...
 ├── memory/
@@ -670,10 +795,14 @@ mindforge-ai/
 │   ├── investigator.py
 │   ├── memory.py
 │   ├── registry.py
+│   ├── rollback.py
 │   ├── retrieval.py
 │   ├── semantic.py
 │   └── validator.py
 ├── tests/
+│   ├── test_rollback.py
+│   ├── test_rollback_integration.py
+│   └── ...
 ├── .gitignore
 ├── requirements.txt
 ├── LICENSE
@@ -749,7 +878,20 @@ A demonstração modifica o repositório candidato dedicado quando autorizada.
 
 Experimentos repetidos exigem um candidato limpo no commit de baseline esperado.
 
-A demonstração integrada do MF-001 é o procedimento de reprodução suportado nesta prévia funcional.
+O MF-001 permanece como procedimento inicial de reprodução do MVP experimental.
+
+Experimentos integrados adicionais:
+
+| Caso | Script de preparação | Módulo de execução |
+| --- | --- | --- |
+| MF-002 | `setup_black_candidate_mf002.ps1` | `experiments.execute_mf002` |
+| MF-003 | `setup_black_candidate_mf003.ps1` | `experiments.execute_mf003` |
+
+Cada experimento exige seu respectivo repositório candidato no commit histórico esperado.
+
+MF-002 e MF-003 foram validados no ambiente local de pesquisa Windows. Fixtures históricas, repositórios adicionais de pesquisa e configuração de caminhos locais podem ser necessários.
+
+Consulte os relatórios individuais antes de tentar reproduzir os experimentos.
 
 Os seguintes scripts históricos mantêm dependências do ambiente local e foram incluídos para transparência da pesquisa:
 
@@ -765,7 +907,8 @@ O MindForge é um MVP experimental.
 
 As limitações atuais incluem:
 
-- Validação integrada concentrada em uma falha histórica conhecida.
+- Validação integrada abrange três falhas históricas conhecidas do mesmo projeto externo.
+- A recuperação bem-sucedida exigiu supervisão humana e, em alguns casos, evidências adicionais de execução.
 - Transferência de conhecimento para defeitos não revelados ainda não comprovada.
 - Superioridade da recuperação semântica ainda não comprovada.
 - Isolamento completo no nível do sistema operacional não implementado.
@@ -779,10 +922,10 @@ Essas limitações fazem parte do processo de pesquisa e são explicitamente dif
 
 ## 11. Roadmap
 
-- Expandir a validação para outras falhas reais de software.
+- Expandir a validação além dos três casos demonstrados, incluindo diferentes projetos de software.
 - Avaliar a transferência de conhecimento em condições controladas.
 - Investigar a detecção de correções incompletas.
-- Melhorar a reprodutibilidade e os relatórios de evidências.
+- Melhorar a reprodutibilidade, a portabilidade do ambiente e os relatórios de evidências.
 - Fortalecer o isolamento das execuções.
 - Expandir a cobertura de segurança e regressão.
 - Avaliar qualidade da recuperação, custos e latência.

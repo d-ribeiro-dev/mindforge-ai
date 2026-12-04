@@ -16,7 +16,7 @@ from tempfile import NamedTemporaryFile
 from mindforge.core import run_cycle
 from mindforge.executor import ApprovedOperation, ControlledExecutor
 from mindforge.registry import record_reuse
-
+from mindforge.rollback import restore_original
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -869,22 +869,31 @@ def main():
             )
 
             if not successful:
+                execution["baseline_restored"] = False
 
-                if target.read_bytes() != original_source:
-
-                    git_command(
-                        "restore",
-                        "--source=HEAD",
-                        "--",
-                        TARGET_FILE,
+                try:
+                    restored = restore_original(
+                        target=target,
+                        original_source=original_source,
+                        repository_root=CANDIDATE,
+                        authorized_target=TARGET_FILE,
+                        original_hash=original_hash,
                     )
 
-                execution["baseline_restored"] = (
-                    not repository_status()
-                    and sha256(target.read_bytes())
-                    == original_hash
-                )
+                    execution["baseline_restored"] = (
+                        restored
+                        and not repository_status()
+                        and git_command("rev-parse", "HEAD").strip()
+                        == BASE_COMMIT
+                        and sha256(target.read_bytes())
+                        == original_hash
+                    )
 
+                except Exception as error:
+                    execution["rollback_error"] = {
+                        "type": type(error).__name__,
+                        "message": str(error),
+                    }
         return execution
 
     def approve_evidence(attempt):
